@@ -24,6 +24,16 @@ function formatMatchDate(timestamp) {
   }
 }
 
+function formatDurationSeconds(seconds, fallback = "00:00") {
+  if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0) {
+    return fallback;
+  }
+  const wholeSeconds = Math.floor(seconds);
+  const minutes = Math.floor(wholeSeconds / 60);
+  const remainder = wholeSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+}
+
 export function recordMatchHistory(quiz) {
   if (quiz.historySaved || quiz.startedAt === null) return;
 
@@ -41,6 +51,14 @@ export function recordMatchHistory(quiz) {
   const opponentName = opponentEntry
     ? quiz.players[opponentEntry[0]] || quiz.opponent || "Lawan"
     : quiz.opponent || "Lawan";
+  const durations = quiz.durations || {};
+  const matchDuration = formatElapsed(quiz.startedAt, quiz.endedAt ?? Date.now());
+  const ownDuration = ownEntry
+    ? formatDurationSeconds(durations[ownEntry[0]], matchDuration)
+    : matchDuration;
+  const opponentDuration = opponentEntry
+    ? formatDurationSeconds(durations[opponentEntry[0]], matchDuration)
+    : matchDuration;
 
   const hasBothScores = Boolean(ownEntry && opponentEntry);
   const ownScore = ownEntry ? ownEntry[1] : 0;
@@ -51,10 +69,9 @@ export function recordMatchHistory(quiz) {
     if (ownScore > opponentScore) outcome = "win";
     else if (ownScore < opponentScore) outcome = "lose";
     else {
-      const durations = quiz.durations || {};
-      const ownDuration = typeof durations[ownEntry[0]] === "number" ? durations[ownEntry[0]] : 999999;
-      const opponentDuration = typeof durations[opponentEntry[0]] === "number" ? durations[opponentEntry[0]] : 999999;
-      outcome = ownDuration <= opponentDuration ? "win" : "lose";
+      const ownDurationSeconds = typeof durations[ownEntry[0]] === "number" ? durations[ownEntry[0]] : 999999;
+      const opponentDurationSeconds = typeof durations[opponentEntry[0]] === "number" ? durations[opponentEntry[0]] : 999999;
+      outcome = ownDurationSeconds <= opponentDurationSeconds ? "win" : "lose";
     }
   }
 
@@ -67,7 +84,9 @@ export function recordMatchHistory(quiz) {
     opponentScore,
     hasBothScores,
     outcome,
-    duration: formatElapsed(quiz.startedAt, quiz.endedAt ?? Date.now()),
+    duration: ownDuration,
+    ownDuration,
+    opponentDuration,
     questions: (quiz.questionLog || []).map((item) => ({ ...item })),
   };
 
@@ -201,7 +220,7 @@ export function historyMarkup() {
             <span class="history-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
             <div class="history-opponent-info">
               <strong>${escapeHtml(entry.opponentName || "Lawan")}</strong>
-              <span>Pemain: ${escapeHtml(entry.ownName || "Kamu")} &middot; Durasi ${escapeHtml(entry.duration || "00:00")}</span>
+              <span>Pemain: ${escapeHtml(entry.ownName || "Kamu")} &middot; Kamu ${escapeHtml(entry.ownDuration || entry.duration || "00:00")} &middot; Lawan ${escapeHtml(entry.opponentDuration || entry.duration || "00:00")}</span>
             </div>
           </div>
           <div class="history-stats">

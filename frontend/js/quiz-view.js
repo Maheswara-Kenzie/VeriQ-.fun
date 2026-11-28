@@ -55,7 +55,8 @@ export function syncQuiz() {
     timerInterval = null;
   }
 
-  const next = String(ui.quiz.stage) + String(ui.quiz.questionIndex) + String(ui.quiz.selectedAnswer) + String(ui.quiz.answerSubmitted) + String(ui.quiz.waitingForOpponent) + String(ui.canFindAgain);
+  const results = JSON.stringify([ui.quiz.playerResults, ui.quiz.opponentResults]);
+  const next = String(ui.quiz.stage) + String(ui.quiz.questionIndex) + String(ui.quiz.selectedAnswer) + String(ui.quiz.answerSubmitted) + String(ui.quiz.waitingForOpponent) + String(ui.canFindAgain) + results;
   if (next !== stamp) {
     stamp = next;
     if (ui.quiz.stage === "starting") root.innerHTML = startingMarkup(ui.quiz);

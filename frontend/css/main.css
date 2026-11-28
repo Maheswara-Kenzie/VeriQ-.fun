@@ -50,7 +50,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 [hidden] { display: none !important; }
 
 .top-navbar { position: fixed; z-index: 20; inset: 0 0 auto; background: var(--bg); border: 0; box-shadow: none; }
-.top-navbar-inner { width: min(100%, 480px); min-height: 66px; margin: auto; padding: 0 20px; }
+.top-navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, 480px); min-height: 66px; margin: auto; padding: 0 20px; }
 .navbar-brand { gap: 10px; color: var(--text); font-size: 17px; }
 .navbar-brand-mark { width: 34px; height: 34px; border-radius: 11px; background: var(--li); color: #151515; }
 .brand-wordmark { display: inline-flex; align-items: center; gap: 4px; }
@@ -203,8 +203,10 @@ button:active { transform: scale(.98); }
 .quiz-result-player.is-loser { border-color: color-mix(in srgb, var(--loser-text) 22%, transparent); background: var(--loser-bg); color: var(--loser-text); }
 .quiz-result-player.is-winner .quiz-result-avatar { background: var(--li); color: #151515; }
 .quiz-result-player.is-loser .quiz-result-avatar { background: var(--peach); color: #151515; }
-.quiz-result-value.is-winner { color: var(--winner-text); }
-.quiz-result-value.is-loser { color: var(--loser-text); }
+.quiz-result-row .quiz-result-value.is-winner,
+.quiz-result-row .quiz-result-value.is-loser { display: grid; min-height: 42px; align-self: stretch; place-items: center; padding: 8px 5px; border: 1px solid; border-radius: 11px; }
+.quiz-result-row .quiz-result-value.is-winner { border-color: color-mix(in srgb, var(--winner-text) 32%, transparent); background: var(--winner-bg); color: var(--winner-text); }
+.quiz-result-row .quiz-result-value.is-loser { border-color: color-mix(in srgb, var(--loser-text) 32%, transparent); background: var(--loser-bg); color: var(--loser-text); }
 
 .skeleton-card { display: grid; gap: 15px; min-height: 118px; padding: 19px; border: 1px solid var(--line); border-radius: 21px; background: var(--surface); }
 .skeleton-stack { align-content: center; }
