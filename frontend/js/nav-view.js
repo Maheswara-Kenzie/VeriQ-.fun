@@ -47,6 +47,8 @@ export function navigateTo(tab, { focusName = false } = {}) {
 
 export function syncNavbar() {
   const locked = ui.quiz.stage !== "lobby";
+  const nav = document.querySelector(".bottom-nav");
+  if (nav) nav.hidden = locked;
   document.querySelectorAll("[data-nav]").forEach((button) => {
     if (!(button instanceof HTMLButtonElement)) return;
     const isActive = button.dataset.nav === ui.activeTab;

@@ -22,4 +22,13 @@ export function render() {
   if (history) history.innerHTML = historyMarkup();
   syncHistoryCount();
   syncQuiz();
+  document.querySelectorAll("[data-stat]").forEach((stat) => {
+    const outcome = stat.dataset.stat;
+    stat.textContent = String(ui.history.filter((entry) => entry.outcome === outcome).length);
+  });
+  document.querySelectorAll("[data-history-filter]").forEach((button) => {
+    const active = button.dataset.historyFilter === ui.historyFilter;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
 }

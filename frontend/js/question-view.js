@@ -7,14 +7,17 @@ function renderDots(resultsMap = {}, total = 5) {
     const res = resultsMap[i];
     let cls = "hud-dot-empty";
     let icon = "";
+    let label = `Soal ${i + 1}, belum dijawab`;
     if (res === true) {
       cls = "hud-dot-correct";
       icon = "✓";
+      label = `Soal ${i + 1}, jawaban benar`;
     } else if (res === false) {
       cls = "hud-dot-wrong";
       icon = "✕";
+      label = `Soal ${i + 1}, jawaban salah`;
     }
-    html += `<span class="hud-dot ${cls}">${escapeHtml(icon)}</span>`;
+    html += `<span class="hud-dot ${cls}" role="img" aria-label="${label}">${escapeHtml(icon)}</span>`;
   }
   return `<div class="hud-dots">${html}</div>`;
 }
@@ -44,7 +47,7 @@ export function waitingViewMarkup(quiz) {
       </div>
 
       <div class="waiting-timer-badge">
-        <span class="hud-clock-icon">⏱</span>
+        <span class="hud-clock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
         <strong id="game-elapsed">${formatCountdown(quiz.startedAt)}</strong>
       </div>
 
@@ -71,7 +74,7 @@ export function questionMarkup(quiz) {
       const letter = String.fromCharCode(65 + index);
       return `<button class="quiz-option${resultClass}" type="button" data-option="${index}" ${quiz.answerSubmitted ? "disabled" : ""} aria-pressed="${selected}">
         <span class="quiz-option-letter">${letter}</span>
-        <span>${escapeHtml(option)}</span>
+        <span class="quiz-option-copy">${escapeHtml(option)}</span>
       </button>`;
     })
     .join("");

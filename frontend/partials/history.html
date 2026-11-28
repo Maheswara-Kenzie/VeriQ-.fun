@@ -1,14 +1,19 @@
 <section class="section-block">
   <div class="section-heading">
     <div>
-      <span class="eyebrow">RIWAYAT PEMAIN</span>
-      <h2>Battle History</h2>
-      <p>Catatan pertandingan 1v1 Anda yang tersimpan secara lokal di browser.</p>
+      <span class="eyebrow">CATATAN PERTANDINGAN</span>
+      <h2>Battle <em>history</em></h2>
     </div>
     <div class="history-toolbar">
       <span class="section-count" id="history-count">0 MATCHES</span>
-      <button class="clear-log-button" type="button" data-clear-history>Clear history</button>
     </div>
   </div>
+  <div class="history-filters" role="group" aria-label="Filter hasil pertandingan">
+    <button type="button" class="history-filter is-active" data-history-filter="all" aria-pressed="true">Semua</button>
+    <button type="button" class="history-filter" data-history-filter="win" aria-pressed="false">Menang</button>
+    <button type="button" class="history-filter" data-history-filter="lose" aria-pressed="false">Kalah</button>
+    <button type="button" class="history-filter" data-history-filter="draw" aria-pressed="false">Seri</button>
+  </div>
   <div id="history-list"></div>
+  <button class="clear-log-button clear-history-button" type="button" data-clear-history>Hapus riwayat</button>
 </section>

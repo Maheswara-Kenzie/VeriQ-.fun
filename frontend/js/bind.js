@@ -16,6 +16,31 @@ export function bindPage() {
       navigateTo(navBtn.dataset.nav);
       return;
     }
+    const themeBtn = target.closest("[data-theme-toggle]");
+    if (themeBtn) {
+      const dark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      try {
+        localStorage.setItem("veriq-theme", dark ? "dark" : "light");
+      } catch {
+        // Keep theme toggle usable when browser storage is unavailable.
+      }
+      themeBtn.setAttribute("aria-pressed", String(dark));
+      themeBtn.setAttribute("aria-label", dark ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+      themeBtn.innerHTML = `<span aria-hidden="true">${dark ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M20.8 15.5A9 9 0 0 1 8.5 3.2 9 9 0 1 0 20.8 15.5Z"/></svg>'}</span>`;
+      return;
+    }
+    const historyFilter = target.closest("[data-history-filter]");
+    if (historyFilter instanceof HTMLElement) {
+      ui.historyFilter = historyFilter.dataset.historyFilter || "all";
+      render();
+      return;
+    }
+    if (target.closest("[data-power]")) {
+      if (ui.connected[1] || ui.serverMessage.status === "waiting") disconnectPlayer(1);
+      else connectPlayer(1);
+      return;
+    }
     if (target.closest("[data-go-connect]")) {
       navigateTo("connect", { focusName: true });
       return;
@@ -55,6 +80,13 @@ export function bindPage() {
       render();
     }
   });
+  const themeButton = document.querySelector("[data-theme-toggle]");
+  if (themeButton) {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.setAttribute("aria-label", dark ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+    themeButton.innerHTML = `<span aria-hidden="true">${dark ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M20.8 15.5A9 9 0 0 1 8.5 3.2 9 9 0 1 0 20.8 15.5Z"/></svg>'}</span>`;
+  }
   document.addEventListener("submit", (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.matches("[data-player-form]")) return;

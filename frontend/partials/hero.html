@@ -1,122 +1,41 @@
-<header class="page-header">
-  <div>
-    <span class="eyebrow">MULTIPLAYER QUIZ</span>
-    <h1>VeriClash</h1>
-    <p>Beat your friends in your field.</p>
+<header class="hero-intro">
+  <span class="eyebrow">KUIS 1V1 REAL-TIME</span>
+  <h1>Tantang temanmu,<br><span class="muted-word">menangkan</span> <em>setiap ronde.</em></h1>
+  <div class="hero-stage" aria-label="Lima soal per ronde, real-time, satu lawan satu, tanpa login">
+    <div class="stage-card stage-questions">
+      <span class="stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z" /></svg></span>
+      <span>5 soal<br>per ronde</span>
+    </div>
+    <div class="stage-orb stage-realtime"><span class="stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>Real-time</div>
+    <div class="stage-orb stage-online"><span class="stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" /><path d="M2 21a7 7 0 0 1 14 0m3-11v6m-3-3h6" /></svg></span>1v1 online</div>
+    <span class="stage-note"><i></i> Tanpa login</span>
   </div>
+  <p>Adu pengetahuan secara langsung. Satu tombol, satu lawan, lima soal.</p>
+  <div class="hero-stats" aria-label="Statistik pertandingan">
+    <div class="stat-card stat-win"><span>Menang</span><strong data-stat="win">0</strong></div>
+    <div class="stat-card stat-draw"><span>Seri</span><strong data-stat="draw">0</strong></div>
+    <div class="stat-card stat-lose"><span>Kalah</span><strong data-stat="lose">0</strong></div>
+  </div>
+  <div class="hero-cta-row"><button class="hero-play-button" type="button" data-go-connect>Mulai bermain <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></span></button></div>
 </header>
 
-<section class="quiz-hero" aria-labelledby="quiz-hero-title">
-  <div class="quiz-hero-content">
-    <span class="eyebrow" id="quiz-hero-title">READY TO PLAY?</span>
-    <p>
-      Connect with another player and get ready to challenge
-      each other in a multiplayer quiz.
-    </p>
-    <div class="quiz-hero-tags">
-      <span>✦ Multiplayer</span>
-      <span>◷ Real-time</span>
-    </div>
-    <div class="hero-cta-row">
-      <button class="hero-play-button" type="button" data-go-connect>Mulai Bermain</button>
-    </div>
-  </div>
-  <div class="quiz-visual" aria-hidden="true">
-    <div class="quiz-decor decor-one">✦</div>
-    <div class="quiz-decor decor-two">?</div>
-    <div class="quiz-card quiz-card-back">
-      <div class="quiz-card-top">
-        <span>QUIZ TIME</span>
-        <span>✦</span>
-      </div>
-      <div class="quiz-card-lines">
-        <span></span>
-        <span></span>
-      </div>
-      <div class="quiz-card-skeleton">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </div>
-    <div class="quiz-card quiz-card-front">
-      <div class="quiz-card-top">
-        <span class="quiz-icon">?</span>
-        <span class="quiz-category">QUICK QUIZ</span>
-      </div>
-      <h3>Ready for a challenge?</h3>
-      <p>Choose your answer</p>
-      <div class="quiz-answer answer-selected">
-        <span>A</span>
-        <span>Knowledge</span>
-        <span>✓</span>
-      </div>
-      <div class="quiz-answer">
-        <span>B</span>
-        <span>Strategy</span>
-      </div>
-    </div>
-    <div class="quiz-score-card">
-      <span class="score-star">★</span>
-      <div>
-        <strong>+1</strong>
-        <span>Great answer!</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="hero-info-grid" aria-label="Panduan dan informasi kuis">
+<section class="hero-info-grid" aria-label="Panduan kuis">
   <article class="info-card">
-    <div class="info-card-header">
-      <span class="eyebrow">HOW TO PLAY</span>
-      <h2>Cara Bermain</h2>
-    </div>
+    <div class="info-card-header"><span class="eyebrow">PANDUAN SINGKAT</span><h2>Cara bermain</h2></div>
     <ol class="guide-list">
-      <li>
-        <span class="guide-step-num">1</span>
-        <span>Tekan tombol <strong>Mulai Bermain</strong> atau buka menu <strong>Koneksi</strong>, lalu masukkan nama Anda.</span>
-      </li>
-      <li>
-        <span class="guide-step-num">2</span>
-        <span>Klik <strong>Connect</strong> agar server WebSocket memasangkan Anda dengan lawan secara otomatis (1v1).</span>
-      </li>
-      <li>
-        <span class="guide-step-num">3</span>
-        <span>Jawab setiap soal pilihan ganda yang muncul secara real-time. Soal berikutnya terbuka setelah kedua pemain menjawab.</span>
-      </li>
-      <li>
-        <span class="guide-step-num">4</span>
-        <span>Lihat hasil akhir pertandingan dan cek rekap pertarungan Anda kapan saja di menu <strong>Riwayat</strong>.</span>
-      </li>
+      <li><span class="guide-step-num">1</span><span>Mulai bermain, lalu masukkan nama kamu.</span></li>
+      <li><span class="guide-step-num">2</span><span>Hubungkan ke server dan tunggu lawan.</span></li>
+      <li><span class="guide-step-num">3</span><span>Jawab lima soal. Soal berikutnya terbuka setelah kedua pemain menjawab.</span></li>
+      <li><span class="guide-step-num">4</span><span>Lihat hasil dan pembahasan di Riwayat.</span></li>
     </ol>
   </article>
-
-  <article class="info-card">
-    <div class="info-card-header">
-      <span class="eyebrow">DETAIL PERTANDINGAN</span>
-      <h2>Informasi Soal</h2>
-    </div>
+  <article class="info-card info-detail">
+    <div class="info-card-header"><span class="eyebrow">FORMAT KUIS</span><h2>Lima soal, satu hasil</h2></div>
     <div class="question-meta-list">
-      <div class="question-meta-item">
-        <span>Jumlah Soal</span>
-        <strong>5 Soal Acak / Pertandingan</strong>
-      </div>
-      <div class="question-meta-item">
-        <span>Format Jawaban</span>
-        <strong>Pilihan Ganda (A – D)</strong>
-      </div>
-      <div class="question-meta-item">
-        <span>Materi Soal</span>
-        <strong>Bahasa Indonesia &amp; Penalaran</strong>
-      </div>
-      <div class="question-meta-item">
-        <span>Sistem Skor</span>
-        <strong>+100 Poin per Jawaban Benar</strong>
-      </div>
+      <div class="question-meta-item"><span>Jumlah soal</span><strong>5 soal acak</strong></div>
+      <div class="question-meta-item"><span>Format</span><strong>Pilihan ganda A–D</strong></div>
+      <div class="question-meta-item"><span>Materi</span><strong>Bahasa Indonesia &amp; penalaran</strong></div>
+      <div class="question-meta-item"><span>Skor</span><strong>+100 poin per jawaban benar</strong></div>
     </div>
-    <p class="info-card-note">
-      Soal mencakup pemahaman kata baku, imbuhan, ejaan, konjungsi, serta penalaran logis yang diacak di setiap sesi permainan.
-    </p>
   </article>
 </section>

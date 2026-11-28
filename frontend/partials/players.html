@@ -3,34 +3,41 @@
     <div>
       <span class="eyebrow">KONEKSI PEMAIN</span>
       <h1>Masuk ke Ruang Permainan</h1>
-      <p>
-        Masukkan nama Anda untuk terhubung ke server WebSocket dan menunggu pasangan kuis secara real-time.
-      </p>
+      <p>Masukkan nama kamu untuk menemukan lawan dan mulai kuis real-time.</p>
     </div>
   </div>
   <div class="players-grid">
     <article class="player-panel">
       <div class="player-panel-header">
-        <h2>Connection</h2>
+        <h2>Koneksi</h2>
         <span class="connection-indicator is-disconnected" data-indicator="1">
           <span class="indicator-dot"></span>
           <span data-indicator-label>Offline</span>
         </span>
       </div>
+      <button class="power-button" type="button" data-power aria-label="Hubungkan atau putuskan koneksi">
+        <span aria-hidden="true">
+          <svg class="cable-icon" viewBox="0 0 100 64">
+            <g class="cable-left"><path d="M2 32h20q7 0 7-7v-2" /><rect x="29" y="19" width="16" height="17" rx="4" /><path d="M45 24h6m-6 7h6" /></g>
+            <g class="cable-right"><path d="M98 32H78q-7 0-7-7v-2" /><rect x="55" y="19" width="16" height="17" rx="4" /><path d="M55 24h-6m6 7h-6" /></g>
+          </svg>
+        </span>
+      </button>
+      <p class="power-status" data-power-status>Belum terhubung · isi nama dulu</p>
       <form data-player-form>
-        <label class="input-label" for="player-name">Your name</label>
+        <label class="input-label" for="player-name">Nama kamu</label>
         <input
           id="player-name"
           data-name="1"
           name="player_name"
           type="text"
-          placeholder="Enter your name"
+          placeholder="Tulis nama kamu"
           autocomplete="nickname"
           required
         />
         <div class="button-group">
-          <button class="connect-button" type="submit" data-connect="1">Connect</button>
-          <button class="disconnect-button" type="button" data-disconnect="1" disabled>Disconnect</button>
+          <button class="connect-button" type="submit" data-connect="1">Hubungkan <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></span></button>
+          <button class="disconnect-button" type="button" data-disconnect="1" disabled aria-label="Putuskan koneksi">Putus</button>
         </div>
       </form>
     </article>

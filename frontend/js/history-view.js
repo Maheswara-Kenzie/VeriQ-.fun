@@ -4,9 +4,9 @@ import { formatElapsed } from "./game-hud.js";
 import { saveStoredHistory, clearStoredHistory } from "./history-storage.js";
 
 const OUTCOME_META = {
-  win: { label: "Win", badgeClass: "outcome-win", scoreClass: "is-win" },
-  lose: { label: "Lose", badgeClass: "outcome-lose", scoreClass: "is-lose" },
-  draw: { label: "Draw", badgeClass: "outcome-draw", scoreClass: "" },
+  win: { label: "Menang", badgeClass: "outcome-win", scoreClass: "is-win" },
+  lose: { label: "Kalah", badgeClass: "outcome-lose", scoreClass: "is-lose" },
+  draw: { label: "Seri", badgeClass: "outcome-draw", scoreClass: "" },
   aborted: { label: "Terhenti", badgeClass: "outcome-aborted", scoreClass: "" },
 };
 
@@ -50,7 +50,12 @@ export function recordMatchHistory(quiz) {
   if (quiz.completed && hasBothScores) {
     if (ownScore > opponentScore) outcome = "win";
     else if (ownScore < opponentScore) outcome = "lose";
-    else outcome = "draw";
+    else {
+      const durations = quiz.durations || {};
+      const ownDuration = typeof durations[ownEntry[0]] === "number" ? durations[ownEntry[0]] : 999999;
+      const opponentDuration = typeof durations[opponentEntry[0]] === "number" ? durations[opponentEntry[0]] : 999999;
+      outcome = ownDuration <= opponentDuration ? "win" : "lose";
+    }
   }
 
   const entry = {
@@ -127,11 +132,11 @@ function reviewMarkup(questions) {
 
       return `<div class="history-review-item">
         <div class="history-review-item-head">
-          <span>SOAL ${idx + 1}</span>
+          <span>Soal ${idx + 1}</span>
           <span class="activity-tag ${statusClass}">${statusLabel}</span>
         </div>
         <strong>${escapeHtml(item.question)}</strong>
-        <p class="history-review-answer">Jawaban Anda: ${escapeHtml(chosenText)}</p>
+        <p class="history-review-answer">Jawaban kamu: ${escapeHtml(chosenText)}</p>
         ${
           correctText
             ? `<p class="history-review-correct" style="color: ${item.isCorrect === false ? '#e11d48' : '#059669'}; font-weight: 600; margin-top: 4px;">Jawaban Benar: ${escapeHtml(correctText)}</p>`
@@ -148,7 +153,7 @@ export function syncHistoryCount() {
   const count = document.getElementById("history-count");
   if (count) {
     const total = ui.history.length;
-    count.textContent = `${total} ${total === 1 ? "MATCH" : "MATCHES"}`;
+    count.textContent = `${total} pertandingan`;
   }
   const clearBtn = document.querySelector("[data-clear-history]");
   if (clearBtn) {
@@ -163,13 +168,16 @@ export function historyMarkup() {
         <strong>Belum ada riwayat pertandingan</strong>
         <p>Selesaikan duel kuis 1v1 terlebih dahulu untuk melihat catatan kemenangan dan pembahasan soal di sini.</p>
         <div class="history-empty-action">
-          <button class="hero-play-button" type="button" data-go-connect>Mulai Bermain</button>
+          <button class="hero-play-button" type="button" data-go-connect>Mulai bermain <span aria-hidden="true">&#x2197;</span></button>
         </div>
       </div>
     </div>`;
   }
 
-  const cards = ui.history
+  const filteredHistory = ui.historyFilter === "all"
+    ? ui.history
+    : ui.history.filter((entry) => entry.outcome === ui.historyFilter);
+  const cards = filteredHistory
     .map((entry) => {
       const meta = OUTCOME_META[entry.outcome] || OUTCOME_META.aborted;
       const initial = (entry.opponentName || "?").trim().charAt(0).toUpperCase() || "?";
@@ -179,11 +187,13 @@ export function historyMarkup() {
         : `${entry.ownScore} poin`;
       const pointsDelta = entry.ownScore > 0 ? `+${entry.ownScore}` : `${entry.ownScore}`;
       const questionCount = Array.isArray(entry.questions) ? entry.questions.length : 0;
+      const correctCount = Array.isArray(entry.questions) ? entry.questions.filter((question) => question.isCorrect === true).length : 0;
+      const wrongCount = Array.isArray(entry.questions) ? entry.questions.filter((question) => question.isCorrect === false).length : 0;
 
       return `<article class="history-card">
         <div class="history-card-main">
           <div class="history-card-top">
-            <span class="history-mode-badge">✦ Multiplayer Quiz</span>
+            <span class="history-mode-badge">Multiplayer quiz</span>
             <span class="history-date">${escapeHtml(formatMatchDate(entry.playedAt))}</span>
           </div>
           <div class="history-matchup">
@@ -191,7 +201,7 @@ export function historyMarkup() {
             <span class="history-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
             <div class="history-opponent-info">
               <strong>${escapeHtml(entry.opponentName || "Lawan")}</strong>
-              <span>Pemain: ${escapeHtml(entry.ownName || "Anda")} • Durasi ${escapeHtml(entry.duration || "00:00")}</span>
+              <span>Pemain: ${escapeHtml(entry.ownName || "Kamu")} &middot; Durasi ${escapeHtml(entry.duration || "00:00")}</span>
             </div>
           </div>
           <div class="history-stats">
@@ -202,6 +212,7 @@ export function historyMarkup() {
             </span>
           </div>
         </div>
+        <div class="history-answer-counts"><span>Benar ${correctCount}</span><span>Salah ${wrongCount}</span></div>
         <div class="history-card-footer">
           <button
             class="history-review-button"
@@ -209,7 +220,7 @@ export function historyMarkup() {
             data-toggle-review="${escapeHtml(entry.id)}"
             aria-expanded="${isExpanded ? "true" : "false"}"
           >
-            ${isExpanded ? "Tutup Pembahasan" : "Lihat Pembahasan"}
+            ${isExpanded ? "Tutup pembahasan" : "Lihat pembahasan"} <span aria-hidden="true">${isExpanded ? "&#x2303;" : "&#x2304;"}</span>
           </button>
           <span class="history-date">${questionCount} soal</span>
         </div>
@@ -218,6 +229,5 @@ export function historyMarkup() {
     })
     .join("");
 
-  return `<p class="history-period">Riwayat Pertandingan Terbaru</p>
-  <div class="history-list">${cards}</div>`;
+  return `<div class="history-list">${cards || `<div class="activity-card"><div class="empty-state"><strong>Belum ada hasil untuk filter ini</strong></div></div>`}</div>`;
 }

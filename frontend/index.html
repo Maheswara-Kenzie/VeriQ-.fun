@@ -1,10 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multiplayer Quiz</title>
+  <meta name="description" content="Adu pengetahuan secara langsung. Satu tombol, satu lawan, lima soal.">
+  <meta property="og:title" content="VeriQ.fun">
+  <meta property="og:site_name" content="VeriQ.fun">
+  <meta property="og:description" content="Kuis multiplayer real-time 1v1.">
+  <meta name="theme-color" content="#eef3d8">
+  <title>VeriQ.fun</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("veriq-theme");
+      document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {
+      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+  </script>
   <link rel="stylesheet" href="css/main.css" />
 </head>
 
@@ -12,14 +26,10 @@
   <nav class="top-navbar">
     <div class="top-navbar-inner">
       <div class="navbar-brand">
-        <span class="navbar-brand-mark">VC</span>
-        <span>VeriClash</span>
+        <span class="navbar-brand-mark">VQ</span>
+        <span class="brand-wordmark">VeriQ<span class="fn">.fun</span></span>
       </div>
-      <div class="navbar-links">
-        <button class="nav-tab is-active" type="button" data-nav="hero">Beranda</button>
-        <button class="nav-tab" type="button" data-nav="connect">Koneksi</button>
-        <button class="nav-tab" type="button" data-nav="history">Riwayat</button>
-      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema" title="Ganti tema"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 15.5A9 9 0 0 1 8.5 3.2 9 9 0 1 0 20.8 15.5Z" /></svg></span></button>
     </div>
   </nav>
   <div id="nav-notice" class="nav-notice" hidden></div>
@@ -79,6 +89,11 @@
   <main id="quiz-screen" class="quiz-screen" hidden>
     <div id="quiz-root"></div>
   </main>
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="nav-tab is-active" type="button" data-nav="hero" aria-label="Beranda"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /></svg><span class="nav-label">Beranda</span></button>
+    <button class="nav-tab" type="button" data-nav="connect" aria-label="Koneksi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8V3m4 5V3M5 8h8v3a4 4 0 0 1-8 0zm4 7v6m8-4v-6m4 6v-6m-6 0h8v3a4 4 0 0 1-8 0z" /></svg><span class="nav-label">Koneksi</span></button>
+    <button class="nav-tab" type="button" data-nav="history" aria-label="Riwayat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5m4-1v5l3 2" /></svg><span class="nav-label">Riwayat</span></button>
+  </nav>
   <script type="module" src="js/main.js"></script>
 </body>
 

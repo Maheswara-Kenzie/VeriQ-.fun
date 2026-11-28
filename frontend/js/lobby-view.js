@@ -12,7 +12,21 @@ export function syncLobby() {
   connect.disabled = ui.connected[id] || !ui.names[id].trim();
   disconnect.disabled = !ui.connected[id];
   const online = ui.connected[id];
-  indicator.className = `connection-indicator ${online ? "is-connected" : "is-disconnected"}`;
+  const waiting = ui.serverMessage.status === "waiting";
+  indicator.className = `connection-indicator ${online ? "is-connected" : waiting ? "is-waiting" : "is-disconnected"}`;
+  const power = document.querySelector("[data-power]");
+  if (power) power.classList.toggle("is-connected", online);
+  if (power) power.classList.toggle("is-waiting", waiting);
   const label = indicator.querySelector("[data-indicator-label]");
-  if (label) label.textContent = online ? "Connected" : "Offline";
+  if (label) label.textContent = waiting ? "Menunggu" : online ? "Terhubung" : "Offline";
+  const powerStatus = document.querySelector("[data-power-status]");
+  if (powerStatus) {
+    powerStatus.textContent = waiting
+      ? "Mencari lawan..."
+      : online
+        ? "Terhubung · siap bermain"
+        : ui.names[id].trim()
+          ? "Nama siap · hubungkan untuk mencari lawan"
+          : "Belum terhubung · isi nama dulu";
+  }
 }

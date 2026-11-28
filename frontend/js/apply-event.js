@@ -107,8 +107,8 @@ export function applyEvent(eventType, parsed, message) {
     quiz.waitingForOpponent = false;
     quiz.winnerText =
       typeof parsed.winner_text === "string" ? parsed.winner_text : message.message;
-    quiz.scores = numberRecord(parsed.scores);
-    quiz.players = stringRecord(parsed.players);
+    if (parsed.scores !== undefined) quiz.scores = numberRecord(parsed.scores);
+    if (parsed.players !== undefined) quiz.players = stringRecord(parsed.players);
     quiz.durations = parsed.durations || {};
     recordMatchHistory(quiz);
     return;

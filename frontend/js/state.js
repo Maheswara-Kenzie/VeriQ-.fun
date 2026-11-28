@@ -42,6 +42,7 @@ export const ui = {
   logs: [],
   history: loadStoredHistory(),
   expandedHistoryIds: [],
+  historyFilter: "all",
 };
 
 export const refs = {
