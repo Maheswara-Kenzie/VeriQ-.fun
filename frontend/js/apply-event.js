@@ -34,6 +34,7 @@ export function applyEvent(eventType, parsed, message) {
     quiz.stage = "starting";
     quiz.completed = false;
     quiz.historySaved = false;
+    quiz.historyEntryId = null;
     quiz.questionLog = [];
     quiz.playerResults = {};
     quiz.opponentResults = {};

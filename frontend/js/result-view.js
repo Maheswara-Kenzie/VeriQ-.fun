@@ -34,6 +34,7 @@ export function resultMarkup(quiz, canFindAgain) {
 
   let ownWon = false;
   let opponentWon = false;
+  let isDraw = false;
 
   if (hasBothScores && ownScore !== null && opponentScore !== null) {
     if (ownScore > opponentScore) {
@@ -41,38 +42,56 @@ export function resultMarkup(quiz, canFindAgain) {
     } else if (opponentScore > ownScore) {
       opponentWon = true;
     } else {
-      if (ownDurSecs <= oppDurSecs) {
+      if (quiz.winnerText?.toLocaleLowerCase("id-ID").startsWith("hasil seri")) {
+        isDraw = true;
+      } else if (ownDurSecs < oppDurSecs) {
         ownWon = true;
-      } else {
+      } else if (oppDurSecs < ownDurSecs) {
         opponentWon = true;
+      } else {
+        ownWon = ownEntry[0] === scoreEntries[0][0];
+        opponentWon = !ownWon;
       }
     }
   }
 
-  const isTie = false;
   const canCompareScores = quiz.completed && hasBothScores;
-  const ownOutcome = canCompareScores ? (ownWon ? "is-winner" : "is-loser") : "";
-  const opponentOutcome = canCompareScores ? (opponentWon ? "is-winner" : "is-loser") : "";
+  const ownOutcome =
+    canCompareScores && !isDraw ? (ownWon ? "is-winner" : "is-loser") : "";
+  const opponentOutcome =
+    canCompareScores && !isDraw
+      ? opponentWon
+        ? "is-winner"
+        : "is-loser"
+      : "";
   const ownOutcomeClass = ownOutcome ? ` ${ownOutcome}` : "";
   const opponentOutcomeClass = opponentOutcome ? ` ${opponentOutcome}` : "";
   const title =
     quiz.completed && hasBothScores
-      ? quiz.winnerText || (ownWon ? "Kamu menang!" : "Kamu kalah!")
+      ? isDraw
+        ? "Hasil seri!"
+        : ownWon
+          ? "Anda MENANG!"
+          : "Anda KALAH!"
       : quiz.winnerText || "Game selesai";
   const ownStatus = !quiz.completed
     ? "Terhenti"
     : !canCompareScores
       ? "Selesai"
+      : isDraw
+        ? "Seri"
       : ownWon
-        ? "Menang"
-        : "Kalah";
+        ? "MENANG"
+        : "KALAH";
   const opponentStatus = !quiz.completed
     ? "Terhenti"
     : !canCompareScores
       ? "Selesai"
-      : opponentWon
-        ? "Menang"
-        : "Kalah";
+      : isDraw
+        ? "Seri"
+        : opponentWon
+          ? "MENANG"
+          : "KALAH";
   const scoreValue = (score) =>
     score === null ? "Belum tersedia" : `${escapeHtml(score)} poin`;
   const duration = formatElapsed(quiz.startedAt, quiz.endedAt ?? Date.now());
@@ -111,10 +130,9 @@ export function resultMarkup(quiz, canFindAgain) {
       </div>
     </div>
   </section>
-  <div class="quiz-result-action">
+  <div class="quiz-result-actions">
     <button class="quiz-replay-button" type="button" data-replay ${canFindAgain ? "" : "disabled"}>Cari lawan lagi</button>
-  </div>
-  <div class="quiz-result-action">
+    <button class="quiz-review-button" type="button" data-review-result ${quiz.historyEntryId ? "" : "disabled"}>Lihat pembahasan</button>
     <button class="quiz-home-button" type="button" data-home>Kembali ke halaman utama</button>
   </div>`;
 }

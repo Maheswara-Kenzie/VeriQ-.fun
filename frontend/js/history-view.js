@@ -92,6 +92,7 @@ export function recordMatchHistory(quiz) {
 
   ui.history = [entry, ...ui.history].slice(0, 50);
   quiz.historySaved = true;
+  quiz.historyEntryId = entry.id;
   saveStoredHistory(ui.history);
 }
 
@@ -148,8 +149,14 @@ function reviewMarkup(questions) {
           : item.isCorrect === false
             ? "status-error"
             : "status-waiting";
+      const reviewStateClass =
+        item.isCorrect === true
+          ? " is-correct"
+          : item.isCorrect === false
+            ? " is-incorrect"
+            : "";
 
-      return `<div class="history-review-item">
+      return `<div class="history-review-item${reviewStateClass}">
         <div class="history-review-item-head">
           <span>Soal ${idx + 1}</span>
           <span class="activity-tag ${statusClass}">${statusLabel}</span>
@@ -158,7 +165,7 @@ function reviewMarkup(questions) {
         <p class="history-review-answer">Jawaban kamu: ${escapeHtml(chosenText)}</p>
         ${
           correctText
-            ? `<p class="history-review-correct" style="color: ${item.isCorrect === false ? '#e11d48' : '#059669'}; font-weight: 600; margin-top: 4px;">Jawaban Benar: ${escapeHtml(correctText)}</p>`
+            ? `<p class="history-review-correct${item.isCorrect === false ? " is-wrong" : ""}">Jawaban Benar: ${escapeHtml(correctText)}</p>`
             : ""
         }
       </div>`;

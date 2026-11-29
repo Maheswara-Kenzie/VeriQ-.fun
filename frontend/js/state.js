@@ -24,6 +24,7 @@ export function initialQuiz() {
     waitingForOpponent: false,
     questionLog: [],
     historySaved: false,
+    historyEntryId: null,
   };
 }
 

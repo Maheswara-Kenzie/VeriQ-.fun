@@ -8,6 +8,21 @@ import { syncLobby } from "./lobby-view.js";
 import { render } from "./render.js";
 
 export function bindPage() {
+  const navbar = document.querySelector(".top-navbar");
+  if (navbar) {
+    const syncScrolledState = () => {
+      const quizScreen = document.getElementById("quiz-screen");
+      const isScrolled =
+        window.scrollY > 8 || (quizScreen instanceof HTMLElement && quizScreen.scrollTop > 8);
+      navbar.classList.toggle("is-scrolled", isScrolled);
+    };
+    syncScrolledState();
+    window.addEventListener("scroll", syncScrolledState, { passive: true });
+    document.getElementById("quiz-screen")?.addEventListener("scroll", syncScrolledState, {
+      passive: true,
+    });
+  }
+
   document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -63,6 +78,15 @@ export function bindPage() {
     }
     if (target.closest("[data-home]")) {
       returnToLobby();
+      return;
+    }
+    if (target.closest("[data-review-result]")) {
+      const historyEntryId = ui.quiz.historyEntryId;
+      if (!historyEntryId) return;
+      returnToLobby();
+      ui.historyFilter = "all";
+      ui.expandedHistoryIds = [historyEntryId];
+      navigateTo("history");
       return;
     }
     const option = target.closest("[data-option]");
