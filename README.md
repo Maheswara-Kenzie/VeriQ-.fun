@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-# ⚡ VeriClash — Multiplayer Quiz
+# ⚡ VeriQ.fun — Multiplayer Quiz
 
 **Beat your friends in your field.**
 
