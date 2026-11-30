@@ -140,6 +140,10 @@ export function resultMarkup(quiz, canFindAgain) {
     <button class="quiz-home-button" type="button" data-home>Kembali ke halaman utama</button>
   </div>
   ${quiz.rematchMessage && quiz.rematchCountdown === null ? `<p class="rematch-status" role="status">${escapeHtml(quiz.rematchMessage)}</p>` : ""}
+  ${quiz.rematchNoticeOpen && quiz.rematchCountdown === null ? `<div class="rematch-request-notice" role="status" aria-live="polite" aria-atomic="true">
+    <p>(${escapeHtml(quiz.rematchRequester || "Lawan")}) meminta rematch.</p>
+    <button class="rematch-notice-close" type="button" data-dismiss-rematch-notice aria-label="Tutup notifikasi rematch">Tutup</button>
+  </div>` : ""}
   ${quiz.rematchCountdown !== null ? `<div class="rematch-modal-backdrop">
     <section class="rematch-modal" role="dialog" aria-modal="true" aria-labelledby="rematch-modal-title" tabindex="-1">
       <h2 id="rematch-modal-title">${escapeHtml(quiz.rematchMessage)}</h2>

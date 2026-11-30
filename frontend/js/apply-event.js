@@ -51,6 +51,8 @@ export function applyEvent(eventType, parsed, message) {
     quiz.rematchWaiting = false;
     quiz.rematchUnavailable = false;
     quiz.rematchMessage = "";
+    quiz.rematchRequester = "";
+    quiz.rematchNoticeOpen = false;
     quiz.rematchCountdown = null;
     quiz.startedAt = Date.now();
     quiz.endedAt = null;
@@ -138,6 +140,8 @@ export function applyEvent(eventType, parsed, message) {
     quiz.rematchWaiting = false;
     quiz.rematchUnavailable = false;
     quiz.rematchMessage = "";
+    quiz.rematchRequester = "";
+    quiz.rematchNoticeOpen = false;
     quiz.rematchCountdown = null;
     quiz.answerFeedback = null;
     quiz.waitingAfterFeedback = false;
@@ -163,6 +167,7 @@ export function applyEvent(eventType, parsed, message) {
     quiz.opponentLeft = true;
     quiz.opponentWantsRematch = false;
     quiz.rematchWaiting = false;
+    quiz.rematchNoticeOpen = false;
     quiz.rematchMessage =
       typeof parsed.opponent_name === "string"
         ? `Lawan (${parsed.opponent_name}) telah keluar dari antrean.`
@@ -176,6 +181,7 @@ export function applyEvent(eventType, parsed, message) {
   }
   if (eventType === "rematch_waiting") {
     quiz.rematchWaiting = true;
+    quiz.rematchNoticeOpen = false;
     quiz.rematchMessage = "Menunggu lawan menerima rematch.";
     return;
   }
@@ -183,12 +189,18 @@ export function applyEvent(eventType, parsed, message) {
     quiz.rematchWaiting = false;
     quiz.rematchUnavailable = true;
     quiz.opponentWantsRematch = false;
+    quiz.rematchNoticeOpen = false;
     quiz.rematchMessage = message.message;
     return;
   }
   if (eventType === "rematch_requested") {
     quiz.opponentWantsRematch = true;
-    quiz.rematchMessage = "Lawan ingin bermain lagi.";
+    quiz.rematchRequester =
+      typeof parsed.requester_name === "string"
+        ? parsed.requester_name
+        : quiz.opponent || "Lawan";
+    quiz.rematchNoticeOpen = true;
+    quiz.rematchMessage = "";
     return;
   }
   if (eventType === "error" && quiz.stage === "question") {

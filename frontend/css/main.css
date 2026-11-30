@@ -425,6 +425,35 @@ button:active:not(:disabled) { transform: scale(.97); }
   font-size: 13px;
   text-align: center;
 }
+.rematch-request-notice {
+  position: fixed;
+  z-index: 55;
+  top: 78px;
+  left: 50%;
+  display: flex;
+  width: min(calc(100vw - 32px), 420px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  transform: translateX(-50%);
+}
+.rematch-request-notice p { margin: 0; font-size: 14px; font-weight: 700; }
+.rematch-notice-close {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
 .rematch-modal-backdrop {
   position: fixed;
   z-index: 60;

@@ -32,7 +32,7 @@ function persistSettings() {
 function updateMasterGain() {
   if (!masterGain || !context) return;
   masterGain.gain.setTargetAtTime(
-    settings.muted ? 0 : settings.volume,
+    settings.muted ? 0 : settings.volume * 2,
     context.currentTime,
     0.015,
   );

@@ -109,6 +109,11 @@ export function bindPage() {
       returnToLobby();
       return;
     }
+    if (target.closest("[data-dismiss-rematch-notice]")) {
+      ui.quiz.rematchNoticeOpen = false;
+      render();
+      return;
+    }
     if (target.closest("[data-review-result]")) {
       const historyEntryId = ui.quiz.historyEntryId;
       if (!historyEntryId) return;

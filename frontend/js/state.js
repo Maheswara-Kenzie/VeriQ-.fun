@@ -29,6 +29,8 @@ export function initialQuiz() {
     rematchWaiting: false,
     rematchUnavailable: false,
     rematchMessage: "",
+    rematchRequester: "",
+    rematchNoticeOpen: false,
     rematchCountdown: null,
     questionLog: [],
     historySaved: false,
