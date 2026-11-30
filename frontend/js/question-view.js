@@ -67,12 +67,23 @@ export function questionMarkup(quiz) {
     return waitingViewMarkup(quiz);
   }
 
+  const feedback =
+    quiz.answerFeedback &&
+    quiz.answerFeedback.questionIndex === quiz.questionIndex
+      ? quiz.answerFeedback
+      : null;
   const options = quiz.options
     .map((option, index) => {
       const selected = quiz.selectedAnswer === index;
       const resultClass = selected ? " is-selected" : "";
+      const feedbackClass =
+        selected && feedback
+          ? feedback.isCorrect
+            ? " is-answer-correct"
+            : " is-answer-incorrect"
+          : "";
       const letter = String.fromCharCode(65 + index);
-      return `<button class="quiz-option${resultClass}" type="button" data-option="${index}" ${quiz.answerSubmitted ? "disabled" : ""} aria-pressed="${selected}">
+      return `<button class="quiz-option${resultClass}${feedbackClass}" type="button" data-option="${index}" ${quiz.answerSubmitted ? "disabled" : ""} aria-pressed="${selected}">
         <span class="quiz-option-letter">${letter}</span>
         <span class="quiz-option-copy">${escapeHtml(option)}</span>
       </button>`;
@@ -90,6 +101,7 @@ export function questionMarkup(quiz) {
       </div>
       <h1 class="quiz-question">${escapeHtml(quiz.question)}</h1>
       <div class="quiz-options" role="group" aria-label="Pilihan jawaban">${options}</div>
+      ${feedback ? `<div class="answer-feedback ${feedback.isCorrect ? "is-correct" : "is-incorrect"}" role="status" aria-atomic="true">${feedback.isCorrect ? "Benar!" : "Salah!"}</div>` : ""}
       
       <div class="quiz-footer-action">
         <button

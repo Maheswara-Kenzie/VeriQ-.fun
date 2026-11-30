@@ -30,7 +30,8 @@ function updateElapsed() {
       timer.textContent = text;
     }
     if (text === "00:00" && ui.quiz.stage === "question" && !ui.quiz.waitingForOpponent && !ui.quiz.completed) {
-      ui.quiz.waitingForOpponent = true;
+      if (ui.quiz.answerFeedback) ui.quiz.waitingAfterFeedback = true;
+      else ui.quiz.waitingForOpponent = true;
       render();
     }
   }
@@ -56,7 +57,10 @@ export function syncQuiz() {
   }
 
   const results = JSON.stringify([ui.quiz.playerResults, ui.quiz.opponentResults]);
-  const next = String(ui.quiz.stage) + String(ui.quiz.questionIndex) + String(ui.quiz.selectedAnswer) + String(ui.quiz.answerSubmitted) + String(ui.quiz.waitingForOpponent) + String(ui.canFindAgain) + results;
+  const feedback = ui.quiz.answerFeedback
+    ? `${ui.quiz.answerFeedback.questionIndex}:${ui.quiz.answerFeedback.selectedAnswer}:${ui.quiz.answerFeedback.isCorrect}`
+    : "";
+  const next = String(ui.quiz.stage) + String(ui.quiz.questionIndex) + String(ui.quiz.selectedAnswer) + String(ui.quiz.answerSubmitted) + String(ui.quiz.waitingForOpponent) + String(ui.quiz.waitingAfterFeedback) + feedback + String(ui.canFindAgain) + String(ui.quiz.opponentLeft) + String(ui.quiz.opponentWantsRematch) + String(ui.quiz.rematchWaiting) + String(ui.quiz.rematchUnavailable) + String(ui.quiz.rematchMessage) + String(ui.quiz.rematchCountdown) + results;
   if (next !== stamp) {
     stamp = next;
     if (ui.quiz.stage === "starting") root.innerHTML = startingMarkup(ui.quiz);

@@ -3,6 +3,8 @@ import { setMessage } from "./status-view.js";
 import { numberRecord, stringRecord } from "./records.js";
 import { readQuestion } from "./read-question.js";
 import { recordMatchHistory } from "./history-view.js";
+import { playSfx } from "./audio.js";
+import { clearRematchCountdown } from "./rematch.js";
 
 function recordQuestionEntry(quiz, next) {
   const existingIndex = quiz.questionLog.findIndex(
@@ -31,6 +33,8 @@ function recordQuestionEntry(quiz, next) {
 export function applyEvent(eventType, parsed, message) {
   const quiz = ui.quiz;
   if (eventType === "matched" || eventType === "match_found") {
+    clearRematchCountdown();
+    playSfx("match");
     quiz.stage = "starting";
     quiz.completed = false;
     quiz.historySaved = false;
@@ -40,6 +44,14 @@ export function applyEvent(eventType, parsed, message) {
     quiz.opponentResults = {};
     quiz.answerSubmitted = false;
     quiz.waitingForOpponent = false;
+    quiz.answerFeedback = null;
+    quiz.waitingAfterFeedback = false;
+    quiz.opponentLeft = false;
+    quiz.opponentWantsRematch = false;
+    quiz.rematchWaiting = false;
+    quiz.rematchUnavailable = false;
+    quiz.rematchMessage = "";
+    quiz.rematchCountdown = null;
     quiz.startedAt = Date.now();
     quiz.endedAt = null;
     if (typeof parsed.player_id === "string") quiz.playerId = parsed.player_id;
@@ -63,10 +75,13 @@ export function applyEvent(eventType, parsed, message) {
     quiz.answerCorrect = null;
     quiz.answerSubmitted = false;
     quiz.waitingForOpponent = false;
+    quiz.answerFeedback = null;
+    quiz.waitingAfterFeedback = false;
     recordQuestionEntry(quiz, next);
     return;
   }
   if (eventType === "answer_result" && typeof parsed.is_correct === "boolean") {
+    playSfx(parsed.is_correct ? "correct" : "incorrect");
     quiz.answerCorrect = parsed.is_correct;
     if (typeof parsed.correct_answer === "number") {
       quiz.correctAnswer = parsed.correct_answer;
@@ -102,10 +117,30 @@ export function applyEvent(eventType, parsed, message) {
     return;
   }
   if (eventType === "game_over") {
+    const scoreEntries = Object.entries(parsed.scores || {});
+    const ownScore = parsed.scores?.[quiz.playerId];
+    const opponentEntry = scoreEntries.find(([playerId]) => playerId !== quiz.playerId);
+    const opponentScore = opponentEntry?.[1];
+    const ownDuration = parsed.durations?.[quiz.playerId];
+    const opponentDuration = opponentEntry
+      ? parsed.durations?.[opponentEntry[0]]
+      : undefined;
+    const isDraw = typeof ownScore === "number" && ownScore === opponentScore &&
+      ownDuration === opponentDuration;
+    if (typeof ownScore === "number" && typeof opponentScore === "number") {
+      playSfx(isDraw ? "draw" : ownScore > opponentScore ||
+        (ownScore === opponentScore && ownDuration < opponentDuration) ? "win" : "loss");
+    }
     quiz.stage = "result";
     quiz.completed = true;
     quiz.endedAt = Date.now();
     quiz.waitingForOpponent = false;
+    quiz.rematchWaiting = false;
+    quiz.rematchUnavailable = false;
+    quiz.rematchMessage = "";
+    quiz.rematchCountdown = null;
+    quiz.answerFeedback = null;
+    quiz.waitingAfterFeedback = false;
     quiz.winnerText =
       typeof parsed.winner_text === "string" ? parsed.winner_text : message.message;
     if (parsed.scores !== undefined) quiz.scores = numberRecord(parsed.scores);
@@ -118,8 +153,42 @@ export function applyEvent(eventType, parsed, message) {
     quiz.stage = "result";
     quiz.completed = false;
     quiz.endedAt = Date.now();
+    quiz.answerFeedback = null;
+    quiz.waitingAfterFeedback = false;
     quiz.winnerText = message.message;
     recordMatchHistory(quiz);
+    return;
+  }
+  if (eventType === "result_opponent_left") {
+    quiz.opponentLeft = true;
+    quiz.opponentWantsRematch = false;
+    quiz.rematchWaiting = false;
+    quiz.rematchMessage =
+      typeof parsed.opponent_name === "string"
+        ? `Lawan (${parsed.opponent_name}) telah keluar dari antrean.`
+        : "Lawan telah keluar dari antrean.";
+    return;
+  }
+  if (eventType === "result_opponent_reconnected") {
+    quiz.opponentLeft = false;
+    quiz.rematchMessage = "";
+    return;
+  }
+  if (eventType === "rematch_waiting") {
+    quiz.rematchWaiting = true;
+    quiz.rematchMessage = "Menunggu lawan menerima rematch.";
+    return;
+  }
+  if (eventType === "rematch_closed") {
+    quiz.rematchWaiting = false;
+    quiz.rematchUnavailable = true;
+    quiz.opponentWantsRematch = false;
+    quiz.rematchMessage = message.message;
+    return;
+  }
+  if (eventType === "rematch_requested") {
+    quiz.opponentWantsRematch = true;
+    quiz.rematchMessage = "Lawan ingin bermain lagi.";
     return;
   }
   if (eventType === "error" && quiz.stage === "question") {

@@ -26,8 +26,15 @@
   <nav class="top-navbar">
     <div class="top-navbar-inner">
       <div class="navbar-brand">
-        <span class="navbar-brand-mark">VQ</span>
+        <img class="navbar-brand-mark" src="src/assets/brand-mark.png" alt="" width="34" height="34" />
         <span class="brand-wordmark">VeriQ<span class="fn">.fun</span></span>
+      </div>
+      <div class="audio-controls" aria-label="Pengaturan audio">
+        <label class="audio-volume-control" for="audio-volume">
+          <span>Vol.</span>
+          <input id="audio-volume" data-audio-volume type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volume suara" />
+        </label>
+        <button class="audio-mute-button" type="button" data-audio-mute aria-label="Matikan suara" aria-pressed="false">Mute</button>
       </div>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema" title="Ganti tema"><span
           aria-hidden="true"><svg viewBox="0 0 24 24">

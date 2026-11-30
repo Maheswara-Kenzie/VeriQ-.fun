@@ -14,7 +14,11 @@ async def queue_player(manager, player_id):
         player = manager.players.get(player_id)
         if player is None or player.websocket is None:
             return
-        if player.room_id is None and player_id not in manager.waiting_players:
+        if (
+            player.room_id is None
+            and player.result_match_id is None
+            and player_id not in manager.waiting_players
+        ):
             manager.waiting_players.append(player_id)
         while True:
             available = [
@@ -59,6 +63,8 @@ async def _open_room(manager, player_1, player_2):
     manager.rooms[room_id] = room
     manager.players[player_1].room_id = room_id
     manager.players[player_2].room_id = room_id
+    manager.players[player_1].result_match_id = None
+    manager.players[player_2].result_match_id = None
     await send_to_player(
         manager,
         player_1,

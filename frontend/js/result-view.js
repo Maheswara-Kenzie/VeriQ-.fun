@@ -103,6 +103,10 @@ export function resultMarkup(quiz, canFindAgain) {
   };
   const ownDurationText = formatSecs(ownDurSecs);
   const oppDurationText = formatSecs(oppDurSecs);
+  const replayDisabled =
+    !canFindAgain ||
+    quiz.rematchWaiting ||
+    quiz.rematchCountdown !== null;
 
   return `<section class="quiz-panel quiz-result" aria-live="polite">
     <span class="quiz-kicker">MULTIPLAYER QUIZ</span>
@@ -131,8 +135,17 @@ export function resultMarkup(quiz, canFindAgain) {
     </div>
   </section>
   <div class="quiz-result-actions">
-    <button class="quiz-replay-button" type="button" data-replay ${canFindAgain ? "" : "disabled"}>Cari lawan lagi</button>
+    <button class="quiz-replay-button" type="button" data-replay ${replayDisabled ? "disabled" : ""}>${quiz.rematchWaiting ? "Menunggu lawan..." : quiz.opponentWantsRematch ? "Terima rematch" : "Cari lawan lagi"}</button>
     <button class="quiz-review-button" type="button" data-review-result ${quiz.historyEntryId ? "" : "disabled"}>Lihat pembahasan</button>
     <button class="quiz-home-button" type="button" data-home>Kembali ke halaman utama</button>
-  </div>`;
+  </div>
+  ${quiz.rematchMessage && quiz.rematchCountdown === null ? `<p class="rematch-status" role="status">${escapeHtml(quiz.rematchMessage)}</p>` : ""}
+  ${quiz.rematchCountdown !== null ? `<div class="rematch-modal-backdrop">
+    <section class="rematch-modal" role="dialog" aria-modal="true" aria-labelledby="rematch-modal-title" tabindex="-1">
+      <h2 id="rematch-modal-title">${escapeHtml(quiz.rematchMessage)}</h2>
+      <p>Kembali ke beranda dalam</p>
+      <strong class="rematch-countdown" aria-live="assertive">${quiz.rematchCountdown}</strong>
+      <button class="quiz-home-button" type="button" data-rematch-exit>Kembali sekarang</button>
+    </section>
+  </div>` : ""}`;
 }

@@ -5,9 +5,38 @@ import { addLog } from "./log-view.js";
 import { onMessage } from "./parse-message.js";
 import { onClose } from "./socket-close.js";
 import { render } from "./render.js";
+import { readPlayerSession } from "./player-session.js";
 
-export function connectPlayer(playerId) {
-  const name = ui.names[playerId].trim();
+export function cancelResultReconnect() {
+  if (refs.resultReconnectTimer !== null) {
+    window.clearTimeout(refs.resultReconnectTimer);
+    refs.resultReconnectTimer = null;
+  }
+  refs.resultReconnectDeadline = null;
+}
+
+function scheduleResultReconnect(playerId, name) {
+  if (ui.quiz.stage !== "result" || !ui.quiz.completed) return;
+  if (refs.resultReconnectDeadline === null) {
+    refs.resultReconnectDeadline = Date.now() + 5000;
+  }
+  if (Date.now() >= refs.resultReconnectDeadline) {
+    cancelResultReconnect();
+    return;
+  }
+  if (refs.resultReconnectTimer !== null) return;
+  refs.resultReconnectTimer = window.setTimeout(() => {
+    refs.resultReconnectTimer = null;
+    if (ui.quiz.stage === "result" && ui.quiz.completed) {
+      connectPlayer(playerId, name);
+    } else {
+      cancelResultReconnect();
+    }
+  }, 500);
+}
+
+export function connectPlayer(playerId, playerName = ui.names[playerId]) {
+  const name = playerName.trim();
   if (!name) {
     setMessage({
       type: "error",
@@ -24,7 +53,7 @@ export function connectPlayer(playerId) {
   if (existing && (existing.readyState === busy || existing.readyState === opening)) {
     return;
   }
-  const socket = new WebSocket(socketUrl(name));
+  const socket = new WebSocket(socketUrl(name, readPlayerSession()));
   refs.sockets[playerId] = socket;
   refs.activeSocket = socket;
   refs.activePlayerId = playerId;
@@ -36,6 +65,7 @@ export function connectPlayer(playerId) {
   addLog(name, "Connecting to server.", "waiting");
   render();
   socket.onopen = () => {
+    cancelResultReconnect();
     ui.connected[playerId] = true;
     ui.canFindAgain = true;
     setMessage({
@@ -56,5 +86,10 @@ export function connectPlayer(playerId) {
     addLog(name, "WebSocket error.", "error");
     render();
   };
-  socket.onclose = (event) => onClose(playerId, name, socket, event);
+  socket.onclose = (event) => {
+    onClose(playerId, name, socket, event);
+    if (event.code !== 1000 && event.code !== 1008) {
+      scheduleResultReconnect(playerId, name);
+    }
+  };
 }

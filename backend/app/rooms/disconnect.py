@@ -1,4 +1,5 @@
 from app.rooms.send import send_to_player
+from app.rooms.result_session import schedule_result_disconnect
 
 
 async def disconnect_player(manager, player_id, websocket):
@@ -14,6 +15,8 @@ async def disconnect_player(manager, player_id, websocket):
         ]
         room_id = player.room_id
         room = manager.rooms.pop(room_id, None) if room_id else None
+        if room is None and player.result_match_id is not None:
+            schedule_result_disconnect(manager, player_id)
         remaining = []
         if room is not None:
             for room_player_id in room.player_ids:

@@ -5,6 +5,7 @@ import { historyMarkup, syncHistoryCount } from "./history-view.js";
 import { syncNavbar } from "./nav-view.js";
 import { syncLobby } from "./lobby-view.js";
 import { syncQuiz } from "./quiz-view.js";
+import { syncAudioControls } from "./audio.js";
 
 export function render() {
   const lobby = document.getElementById("lobby");
@@ -14,6 +15,7 @@ export function render() {
   if (screen) screen.hidden = !playing;
   syncNavbar();
   syncLobby();
+  syncAudioControls();
   const status = document.getElementById("status-container");
   if (status) status.innerHTML = statusMarkup();
   const activity = document.getElementById("activity-card");

@@ -1,3 +1,4 @@
+import asyncio
 from dataclasses import dataclass, field
 
 from fastapi import WebSocket
@@ -11,6 +12,18 @@ class PlayerSession:
     session_token: str
     websocket: WebSocket | None
     room_id: str | None = None
+    result_match_id: str | None = None
+
+
+@dataclass
+class ResultMatch:
+    player_ids: tuple[str, str]
+    rematch_requests: set[str] = field(default_factory=set)
+    left_players: set[str] = field(default_factory=set)
+    rematch_closed: bool = False
+    request_timers: dict[str, asyncio.Task] = field(default_factory=dict)
+    disconnect_timers: dict[str, asyncio.Task] = field(default_factory=dict)
+    cleanup_task: asyncio.Task | None = None
 
 
 @dataclass

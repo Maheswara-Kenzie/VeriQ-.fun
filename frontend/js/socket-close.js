@@ -1,6 +1,7 @@
 import { ui, refs } from "./state.js";
 import { setMessage } from "./status-view.js";
 import { addLog } from "./log-view.js";
+import { clearAnswerFeedback } from "./actions.js";
 import { render } from "./render.js";
 
 export function onClose(playerId, name, socket, event) {
@@ -17,6 +18,7 @@ export function onClose(playerId, name, socket, event) {
     });
   }
   if (refs.activeSocket === socket) {
+    clearAnswerFeedback();
     refs.activeSocket = null;
     refs.activePlayerId = null;
     ui.canFindAgain = false;

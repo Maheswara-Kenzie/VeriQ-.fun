@@ -6,8 +6,27 @@ import { navigateTo } from "./nav-view.js";
 import { clearHistory, toggleHistoryReview } from "./history-view.js";
 import { syncLobby } from "./lobby-view.js";
 import { render } from "./render.js";
+import { activateAudio, playSfx, setVolume, toggleMute } from "./audio.js";
 
 export function bindPage() {
+  document.addEventListener("veriq:rematch-exit", () => returnToLobby());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && ui.quiz.rematchCountdown !== null) {
+      event.preventDefault();
+      returnToLobby();
+      return;
+    }
+    if (event.key === "Tab" && ui.quiz.rematchCountdown !== null) {
+      const dialog = document.querySelector(".rematch-modal");
+      const exitButton = dialog?.querySelector("[data-rematch-exit]");
+      if (dialog && exitButton instanceof HTMLButtonElement) {
+        event.preventDefault();
+        exitButton.focus();
+      }
+    }
+  });
+  document.addEventListener("pointerdown", activateAudio, { once: true, capture: true });
+  document.addEventListener("keydown", activateAudio, { once: true, capture: true });
   const navbar = document.querySelector(".top-navbar");
   if (navbar) {
     const syncScrolledState = () => {
@@ -26,6 +45,12 @@ export function bindPage() {
   document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    const clickedButton = target.closest("button");
+    if (clickedButton instanceof HTMLButtonElement && !clickedButton.disabled) {
+      if (clickedButton.matches("[data-audio-mute]")) toggleMute();
+      else playSfx("click");
+    }
+    if (target.closest("[data-audio-mute]")) return;
     const navBtn = target.closest("[data-nav]");
     if (navBtn instanceof HTMLElement) {
       navigateTo(navBtn.dataset.nav);
@@ -80,6 +105,10 @@ export function bindPage() {
       returnToLobby();
       return;
     }
+    if (target.closest("[data-rematch-exit]")) {
+      returnToLobby();
+      return;
+    }
     if (target.closest("[data-review-result]")) {
       const historyEntryId = ui.quiz.historyEntryId;
       if (!historyEntryId) return;
@@ -120,6 +149,10 @@ export function bindPage() {
   document.addEventListener("input", (event) => {
     const field = event.target;
     if (!(field instanceof HTMLInputElement)) return;
+    if (field.matches("[data-audio-volume]")) {
+      setVolume(Number(field.value));
+      return;
+    }
     if (!field.matches("[data-name]")) return;
     ui.names[Number(field.dataset.name)] = field.value;
     syncLobby();

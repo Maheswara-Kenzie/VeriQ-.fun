@@ -2,6 +2,7 @@ import asyncio
 
 from app.rooms.answer_check import judge_answer, parse_answer
 from app.rooms.game_question import send_question_to_player
+from app.rooms.result_session import create_result_match
 from app.rooms.send import broadcast_room, send_to_player
 
 
@@ -69,17 +70,16 @@ async def submit_answer(manager, player_id, data):
                     winner_text = f"{players[first_id]} menang (waktu lebih cepat)!"
                 else:
                     winner_text = f"{players[second_id]} menang (waktu lebih cepat)!"
-            await broadcast_room(
-                manager,
-                room_id,
-                "game_over",
-                winner_text,
-                status="success",
-                winner_text=winner_text,
-                scores=scores,
-                players=players,
-                durations=durations,
-            )
-            manager.rooms.pop(room_id, None)
-            for pid in room.player_ids:
-                manager.players[pid].room_id = None
+            if await create_result_match(manager, room, room_id):
+                for pid in room.player_ids:
+                    await send_to_player(
+                        manager,
+                        pid,
+                        "game_over",
+                        winner_text,
+                        status="success",
+                        winner_text=winner_text,
+                        scores=scores,
+                        players=players,
+                        durations=durations,
+                    )

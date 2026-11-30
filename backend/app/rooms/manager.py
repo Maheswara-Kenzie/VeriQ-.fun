@@ -9,6 +9,7 @@ class RoomManager:
     def __init__(self):
         self.players = {}
         self.rooms = {}
+        self.result_matches = {}
         self.waiting_players = []
         self._lock = asyncio.Lock()
 
