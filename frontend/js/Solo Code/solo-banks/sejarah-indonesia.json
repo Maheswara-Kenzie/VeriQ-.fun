@@ -1,0 +1,374 @@
+{
+  "metadata": {
+    "judul": "Bank Soal Kuis - Sejarah Indonesia",
+    "jumlah_kategori": 1,
+    "level_per_kategori": 5,
+    "soal_per_level": 5,
+    "total_soal": 25,
+    "format_soal": "pilihan_ganda",
+    "bahasa": "id"
+  },
+  "categories": [
+    {
+      "id": "sejarah_indonesia",
+      "name": "Sejarah Indonesia",
+      "levels": [
+        {
+          "level": 1,
+          "difficulty": "Sulit",
+          "questions": [
+            {
+              "id": "SI-L1-1",
+              "question": "Perjanjian Giyanti (1755) membagi Kerajaan Mataram menjadi...",
+              "options": {
+                "A": "Yogyakarta dan Mangkunegaran",
+                "B": "Surakarta dan Yogyakarta",
+                "C": "Cirebon dan Banten",
+                "D": "Surakarta dan Pakualaman"
+              },
+              "answer": "B",
+              "explanation": "Mataram dibagi antara Pakubuwono III dan Mangkubumi (Hamengkubuwono I).",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L1-2",
+              "question": "Penasihat urusan Islam dan pribumi bagi pemerintah kolonial yang berperan dalam Perang Aceh adalah...",
+              "options": {
+                "A": "Van den Bosch",
+                "B": "Daendels",
+                "C": "Van Heutsz",
+                "D": "Snouck Hurgronje"
+              },
+              "answer": "D",
+              "explanation": "Snouck menyarankan memisahkan ulama dari uleebalang.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L1-3",
+              "question": "Perdana Menteri pertama Republik Indonesia adalah...",
+              "options": {
+                "A": "Mohammad Hatta",
+                "B": "Amir Syarifuddin",
+                "C": "Sutan Sjahrir",
+                "D": "Ali Sastroamidjojo"
+              },
+              "answer": "C",
+              "explanation": "Sjahrir menjabat PM November 1945.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L1-4",
+              "question": "Partai dengan perolehan suara terbanyak pada Pemilu 1955 adalah...",
+              "options": {
+                "A": "NU",
+                "B": "PKI",
+                "C": "Masyumi",
+                "D": "PNI"
+              },
+              "answer": "D",
+              "explanation": "PNI memperoleh sekitar 22,3% suara.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L1-5",
+              "question": "Politik Etis diumumkan pada 1901 oleh...",
+              "options": {
+                "A": "Ratu Juliana",
+                "B": "Raja Willem I",
+                "C": "Raja Willem III",
+                "D": "Ratu Wilhelmina"
+              },
+              "answer": "D",
+              "explanation": "Pidato tahta Wilhelmina menyebut 'hutang budi' Belanda.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "difficulty": "Sangat sulit",
+          "questions": [
+            {
+              "id": "SI-L2-1",
+              "question": "Pertempuran Puputan Margarana (1946) dipimpin oleh...",
+              "options": {
+                "A": "Pangeran Diponegoro",
+                "B": "I Gusti Ngurah Rai",
+                "C": "Wolter Monginsidi",
+                "D": "Gatot Subroto"
+              },
+              "answer": "B",
+              "explanation": "Pasukan Ciung Wanara bertempur melawan Belanda di Tabanan, Bali.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L2-2",
+              "question": "Lagu Indonesia Raya pertama kali diperdengarkan pada...",
+              "options": {
+                "A": "Sidang BPUPKI 1945",
+                "B": "Kongres Pemuda II, 28 Oktober 1928",
+                "C": "Proklamasi 17 Agustus 1945",
+                "D": "Kongres Pemuda I 1926"
+              },
+              "answer": "B",
+              "explanation": "W.R. Supratman membawakannya dengan biola.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L2-3",
+              "question": "Peristiwa Malari 1974 terjadi saat kunjungan Perdana Menteri Jepang...",
+              "options": {
+                "A": "Hideki Tojo",
+                "B": "Kakuei Tanaka",
+                "C": "Shinzo Abe",
+                "D": "Hirohito"
+              },
+              "answer": "B",
+              "explanation": "Demonstrasi mahasiswa berujung kerusuhan di Jakarta.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L2-4",
+              "question": "Perjanjian Bongaya (1667) ditandatangani VOC dengan kerajaan...",
+              "options": {
+                "A": "Banten",
+                "B": "Mataram",
+                "C": "Ternate",
+                "D": "Gowa"
+              },
+              "answer": "D",
+              "explanation": "Sultan Hasanuddin dipaksa menerima isi perjanjian.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L2-5",
+              "question": "Jalan Raya Pos pada masa Daendels membentang dari Anyer sampai...",
+              "options": {
+                "A": "Banyuwangi",
+                "B": "Surabaya",
+                "C": "Panarukan",
+                "D": "Semarang"
+              },
+              "answer": "C",
+              "explanation": "Dibangun sekitar 1808–1811 dengan kerja paksa.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "difficulty": "Ahli",
+          "questions": [
+            {
+              "id": "SI-L3-1",
+              "question": "Pemberontakan APRA (1950) pimpinan Westerling menyerbu kota...",
+              "options": {
+                "A": "Jakarta",
+                "B": "Surabaya",
+                "C": "Makassar",
+                "D": "Bandung"
+              },
+              "answer": "D",
+              "explanation": "APRA menyerang Bandung pada 23 Januari 1950.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L3-2",
+              "question": "PRRI diproklamasikan pada 15 Februari 1958 di...",
+              "options": {
+                "A": "Makassar",
+                "B": "Palembang",
+                "C": "Padang, Sumatra Barat",
+                "D": "Medan"
+              },
+              "answer": "C",
+              "explanation": "Dipimpin antara lain Ahmad Husein dan Sjafruddin Prawiranegara.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L3-3",
+              "question": "TAP MPRS No. XXV/1966 berisi...",
+              "options": {
+                "A": "Pembubaran PKI dan larangan ajaran Marxisme-Leninisme",
+                "B": "Penetapan Pancasila sebagai asas tunggal",
+                "C": "Pengangkatan Soeharto sebagai presiden seumur hidup",
+                "D": "Pemberlakuan kembali UUD 1945"
+              },
+              "answer": "A",
+              "explanation": "Landasan hukum pelarangan PKI.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L3-4",
+              "question": "Deklarasi Djuanda (13 Desember 1957) menyatakan bahwa...",
+              "options": {
+                "A": "Selat Malaka milik Indonesia",
+                "B": "Irian Barat bagian dari RI",
+                "C": "Indonesia menguasai ZEE 200 mil",
+                "D": "Laut di antara pulau-pulau Indonesia adalah bagian wilayah NKRI"
+              },
+              "answer": "D",
+              "explanation": "Dasar konsep negara kepulauan.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L3-5",
+              "question": "Hasil KMB mengenai Irian Barat adalah...",
+              "options": {
+                "A": "Statusnya ditunda dan dirundingkan setahun kemudian",
+                "B": "Tetap jajahan permanen Belanda",
+                "C": "Diserahkan ke PBB",
+                "D": "Diserahkan langsung ke RIS"
+              },
+              "answer": "A",
+              "explanation": "Perundingan lanjutan tak pernah membuahkan hasil.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "difficulty": "Spesialis",
+          "questions": [
+            {
+              "id": "SI-L4-1",
+              "question": "Gubernur Jenderal VOC pertama adalah...",
+              "options": {
+                "A": "J.P. Coen",
+                "B": "Pieter Both",
+                "C": "Cornelis de Houtman",
+                "D": "Laurens Reael"
+              },
+              "answer": "B",
+              "explanation": "Pieter Both menjabat 1610–1614.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L4-2",
+              "question": "Perang Padri berakhir setelah Belanda merebut Benteng...",
+              "options": {
+                "A": "Bonjol",
+                "B": "Marapalam",
+                "C": "Lintau",
+                "D": "Kota Gedang"
+              },
+              "answer": "A",
+              "explanation": "Imam Bonjol menyerah pada 1837.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L4-3",
+              "question": "Pendiri Sarekat Dagang Islam adalah...",
+              "options": {
+                "A": "H. Samanhudi",
+                "B": "Agus Salim",
+                "C": "H.O.S. Tjokroaminoto",
+                "D": "E.F.E. Douwes Dekker"
+              },
+              "answer": "A",
+              "explanation": "Didirikan di Surakarta, lalu menjadi Sarekat Islam.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L4-4",
+              "question": "Pemimpin G30S dari Batalyon Cakrabirawa adalah...",
+              "options": {
+                "A": "Mayjen Pranoto",
+                "B": "Kolonel Latief",
+                "C": "Brigjen Supardjo",
+                "D": "Letkol Untung"
+              },
+              "answer": "D",
+              "explanation": "Untung mengumumkan Dewan Revolusi.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L4-5",
+              "question": "Ketua delegasi RI dalam Perjanjian Roem–Roijen adalah...",
+              "options": {
+                "A": "Sutan Sjahrir",
+                "B": "Amir Syarifuddin",
+                "C": "Mohammad Hatta",
+                "D": "Mohammad Roem"
+              },
+              "answer": "D",
+              "explanation": "Ditandatangani 7 Mei 1949.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "difficulty": "Master",
+          "questions": [
+            {
+              "id": "SI-L5-1",
+              "question": "Pertempuran 10 November 1945 di Surabaya dipicu oleh tewasnya...",
+              "options": {
+                "A": "Brigjen A.W.S. Mallaby",
+                "B": "Jenderal Spoor",
+                "C": "Letjen Van Mook",
+                "D": "Jenderal Christison"
+              },
+              "answer": "A",
+              "explanation": "Mallaby, komandan pasukan Inggris di Surabaya, tewas pada akhir Oktober 1945.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L5-2",
+              "question": "Perjanjian Linggarjati (1946) berisi pengakuan Belanda atas kekuasaan de facto RI yang meliputi...",
+              "options": {
+                "A": "Seluruh bekas Hindia Belanda",
+                "B": "Jawa dan Bali",
+                "C": "Jawa, Madura, dan Sumatra",
+                "D": "Sulawesi dan Maluku"
+              },
+              "answer": "C",
+              "explanation": "Hasilnya juga rencana pembentukan negara federal (RIS).",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L5-3",
+              "question": "Perundingan Renville (1948) dilaksanakan di atas kapal perang milik...",
+              "options": {
+                "A": "Belanda",
+                "B": "Amerika Serikat",
+                "C": "Inggris",
+                "D": "Australia"
+              },
+              "answer": "B",
+              "explanation": "Kapal USS Renville; hasilnya wilayah RI semakin menyempit.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L5-4",
+              "question": "Dekrit Presiden 5 Juli 1959 antara lain berisi...",
+              "options": {
+                "A": "Pengesahan UUDS 1950",
+                "B": "Pembentukan RIS",
+                "C": "Pengangkatan Soeharto sebagai presiden",
+                "D": "Pembubaran Konstituante dan pemberlakuan kembali UUD 1945"
+              },
+              "answer": "D",
+              "explanation": "Dekrit mengakhiri masa Demokrasi Liberal dan membuka Demokrasi Terpimpin.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "SI-L5-5",
+              "question": "Perang Diponegoro (1825–1830) berakhir setelah Pangeran Diponegoro ditangkap saat perundingan di...",
+              "options": {
+                "A": "Yogyakarta",
+                "B": "Semarang",
+                "C": "Magelang",
+                "D": "Surakarta"
+              },
+              "answer": "C",
+              "explanation": "Ia ditangkap Jenderal De Kock pada Maret 1830 lalu diasingkan ke Manado dan Makassar.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

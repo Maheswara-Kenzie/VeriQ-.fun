@@ -1,0 +1,374 @@
+{
+  "metadata": {
+    "judul": "Bank Soal Kuis - Pengetahuan Umum",
+    "jumlah_kategori": 1,
+    "level_per_kategori": 5,
+    "soal_per_level": 5,
+    "total_soal": 25,
+    "format_soal": "pilihan_ganda",
+    "bahasa": "id"
+  },
+  "categories": [
+    {
+      "id": "pengetahuan_umum",
+      "name": "Pengetahuan Umum",
+      "levels": [
+        {
+          "level": 1,
+          "difficulty": "Mudah",
+          "questions": [
+            {
+              "id": "PU-L1-1",
+              "question": "Siapakah penemu lampu pijar?",
+              "options": {
+                "A": "Nikola Tesla",
+                "B": "Thomas Alva Edison",
+                "C": "Alexander Graham Bell",
+                "D": "James Watt"
+              },
+              "answer": "B",
+              "explanation": "Edison mengembangkan lampu pijar praktis pada 1879.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L1-2",
+              "question": "Apa ibu kota negara Jepang?",
+              "options": {
+                "A": "Kyoto",
+                "B": "Osaka",
+                "C": "Tokyo",
+                "D": "Seoul"
+              },
+              "answer": "C",
+              "explanation": "Tokyo adalah ibu kota dan kota terbesar Jepang.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L1-3",
+              "question": "Siapakah tokoh proklamator kemerdekaan Indonesia?",
+              "options": {
+                "A": "Soekarno dan Mohammad Hatta",
+                "B": "Soekarno dan Sutan Sjahrir",
+                "C": "Mohammad Hatta dan Ahmad Soebardjo",
+                "D": "Soekarno dan Ki Hajar Dewantara"
+              },
+              "answer": "A",
+              "explanation": "Keduanya memproklamasikan kemerdekaan pada 17 Agustus 1945.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L1-4",
+              "question": "Pada tanggal berapa Indonesia memproklamasikan kemerdekaannya?",
+              "options": {
+                "A": "1 Juni 1945",
+                "B": "28 Oktober 1928",
+                "C": "10 November 1945",
+                "D": "17 Agustus 1945"
+              },
+              "answer": "D",
+              "explanation": "Proklamasi dibacakan di Jalan Pegangsaan Timur 56, Jakarta.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L1-5",
+              "question": "Apa nama samudra terluas di dunia?",
+              "options": {
+                "A": "Samudra Atlantik",
+                "B": "Samudra Pasifik",
+                "C": "Samudra Hindia",
+                "D": "Samudra Arktik"
+              },
+              "answer": "B",
+              "explanation": "Samudra Pasifik meliputi sekitar sepertiga permukaan bumi.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "difficulty": "Cukup",
+          "questions": [
+            {
+              "id": "PU-L2-1",
+              "question": "Apa kepanjangan dari UNESCO?",
+              "options": {
+                "A": "United Nations Economic, Scientific and Cultural Organization",
+                "B": "United Nations Educational, Scientific and Cultural Organization",
+                "C": "United Nations Educational, Social and Cultural Organization",
+                "D": "Universal Network for Education, Science and Culture Organization"
+              },
+              "answer": "B",
+              "explanation": "Badan PBB untuk pendidikan, ilmu pengetahuan, dan kebudayaan.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L2-2",
+              "question": "Siapakah penemu telepon?",
+              "options": {
+                "A": "Alexander Graham Bell",
+                "B": "Guglielmo Marconi",
+                "C": "Samuel Morse",
+                "D": "Thomas Edison"
+              },
+              "answer": "A",
+              "explanation": "Bell mematenkan telepon pada 1876.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L2-3",
+              "question": "Di kota manakah markas besar PBB berada?",
+              "options": {
+                "A": "Jenewa",
+                "B": "Washington D.C.",
+                "C": "New York",
+                "D": "London"
+              },
+              "answer": "C",
+              "explanation": "Markas PBB terletak di Manhattan, New York.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L2-4",
+              "question": "Siapakah penulis novel Laskar Pelangi?",
+              "options": {
+                "A": "Habiburrahman El Shirazy",
+                "B": "Ahmad Fuadi",
+                "C": "Pramoedya Ananta Toer",
+                "D": "Andrea Hirata"
+              },
+              "answer": "D",
+              "explanation": "Novel ini terbit pada 2005.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L2-5",
+              "question": "Apa nama gunung tertinggi di dunia?",
+              "options": {
+                "A": "K2",
+                "B": "Gunung Everest",
+                "C": "Kangchenjunga",
+                "D": "Puncak Jaya"
+              },
+              "answer": "B",
+              "explanation": "Tingginya sekitar 8.849 meter.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "difficulty": "Cukup sulit",
+          "questions": [
+            {
+              "id": "PU-L3-1",
+              "question": "Apa kepanjangan dari NATO?",
+              "options": {
+                "A": "North American Treaty Organization",
+                "B": "National Atlantic Trade Organization",
+                "C": "North Atlantic Treaty Organization",
+                "D": "Northern Alliance Treaty Organization"
+              },
+              "answer": "C",
+              "explanation": "Aliansi pertahanan yang berdiri pada 1949.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L3-2",
+              "question": "Siapakah penemu teori gravitasi?",
+              "options": {
+                "A": "Albert Einstein",
+                "B": "Galileo Galilei",
+                "C": "Johannes Kepler",
+                "D": "Isaac Newton"
+              },
+              "answer": "D",
+              "explanation": "Newton merumuskan hukum gravitasi universal.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L3-3",
+              "question": "Apa nama mata uang negara Jepang?",
+              "options": {
+                "A": "Won",
+                "B": "Yen",
+                "C": "Yuan",
+                "D": "Baht"
+              },
+              "answer": "B",
+              "explanation": "Mata uang Jepang adalah yen (JPY).",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L3-4",
+              "question": "Siapakah pelukis lukisan Mona Lisa?",
+              "options": {
+                "A": "Leonardo da Vinci",
+                "B": "Michelangelo",
+                "C": "Raphael",
+                "D": "Vincent van Gogh"
+              },
+              "answer": "A",
+              "explanation": "Dilukis sekitar awal abad ke-16.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L3-5",
+              "question": "Apa nama sungai terpanjang di Indonesia?",
+              "options": {
+                "A": "Mahakam",
+                "B": "Barito",
+                "C": "Kapuas",
+                "D": "Musi"
+              },
+              "answer": "C",
+              "explanation": "Mengalir di Kalimantan Barat sepanjang sekitar 1.143 km.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "difficulty": "Menantang",
+          "questions": [
+            {
+              "id": "PU-L4-1",
+              "question": "Manakah yang merupakan tiga bagian Trias Politika?",
+              "options": {
+                "A": "Legislatif, Eksekutif, dan Konstitutif",
+                "B": "Legislatif, Eksekutif, dan Yudikatif",
+                "C": "Eksekutif, Yudikatif, dan Diplomatik",
+                "D": "Legislatif, Militer, dan Yudikatif"
+              },
+              "answer": "B",
+              "explanation": "Konsep pemisahan kekuasaan dari Montesquieu.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L4-2",
+              "question": "Siapakah sultan Gowa yang dijuluki Ayam Jantan dari Timur?",
+              "options": {
+                "A": "Sultan Agung",
+                "B": "Sultan Ageng Tirtayasa",
+                "C": "Sultan Hasanuddin",
+                "D": "Sultan Iskandar Muda"
+              },
+              "answer": "C",
+              "explanation": "Melawan VOC hingga Perjanjian Bongaya 1667.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L4-3",
+              "question": "Siapakah penemu radio?",
+              "options": {
+                "A": "Nikola Tesla",
+                "B": "Heinrich Hertz",
+                "C": "Lee de Forest",
+                "D": "Guglielmo Marconi"
+              },
+              "answer": "D",
+              "explanation": "Marconi memelopori telegrafi nirkabel dan radio.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L4-4",
+              "question": "Siapakah musafir Maroko yang pernah singgah di Samudra Pasai?",
+              "options": {
+                "A": "Marco Polo",
+                "B": "Ibnu Battuta",
+                "C": "Vasco da Gama",
+                "D": "Laksamana Cheng Ho"
+              },
+              "answer": "B",
+              "explanation": "Singgah di Pasai sekitar tahun 1345.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L4-5",
+              "question": "Apa ibu kota negara Australia?",
+              "options": {
+                "A": "Canberra",
+                "B": "Sydney",
+                "C": "Melbourne",
+                "D": "Brisbane"
+              },
+              "answer": "A",
+              "explanation": "Canberra, bukan Sydney, adalah ibu kota Australia.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "difficulty": "Sangat menantang",
+          "questions": [
+            {
+              "id": "PU-L5-1",
+              "question": "Novel Max Havelaar yang mengkritik Tanam Paksa ditulis oleh pengarang dengan nama pena...",
+              "options": {
+                "A": "Pramoedya",
+                "B": "Tirto Adhi Soerjo",
+                "C": "Multatuli",
+                "D": "Chairil Anwar"
+              },
+              "answer": "C",
+              "explanation": "Multatuli adalah nama pena Eduard Douwes Dekker.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L5-2",
+              "question": "Unsur kimia dengan nomor atom 79 adalah...",
+              "options": {
+                "A": "Perak",
+                "B": "Emas",
+                "C": "Platina",
+                "D": "Tembaga"
+              },
+              "answer": "B",
+              "explanation": "Emas (Au) bernomor atom 79.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L5-3",
+              "question": "Indeks Persepsi Korupsi (CPI) setiap tahun diterbitkan oleh...",
+              "options": {
+                "A": "Bank Dunia",
+                "B": "IMF",
+                "C": "Amnesty International",
+                "D": "Transparency International"
+              },
+              "answer": "D",
+              "explanation": "Transparency International berkantor pusat di Berlin.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L5-4",
+              "question": "Ibu kota negara Kazakhstan saat ini adalah...",
+              "options": {
+                "A": "Astana",
+                "B": "Almaty",
+                "C": "Tashkent",
+                "D": "Bishkek"
+              },
+              "answer": "A",
+              "explanation": "Nama Astana dikembalikan pada 2022 setelah sempat bernama Nur-Sultan.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "PU-L5-5",
+              "question": "Candi Borobudur dibangun pada masa pemerintahan dinasti...",
+              "options": {
+                "A": "Sanjaya",
+                "B": "Syailendra",
+                "C": "Isyana",
+                "D": "Warmadewa"
+              },
+              "answer": "B",
+              "explanation": "Dibangun sekitar abad ke-8 hingga ke-9 M oleh Dinasti Syailendra.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

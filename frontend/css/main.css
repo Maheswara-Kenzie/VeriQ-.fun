@@ -835,6 +835,281 @@ button:active:not(:disabled) { transform: scale(.97); }
   color: var(--muted);
 }
 
+.solo-menu-top-row,
+.solo-drill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.solo-reset-button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--loser-bg);
+  color: var(--loser-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solo-stats-cluster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 6px 2px;
+}
+.solo-stat-card.is-primary {
+  grid-row: span 2;
+  display: grid;
+  align-content: space-between;
+  gap: 10px;
+  min-height: 118px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 26px 26px 26px 10px;
+  background: var(--winner-bg);
+  color: var(--winner-text);
+  transform: rotate(-1.5deg);
+}
+.solo-stat-capsule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+}
+.solo-stat-capsule.is-sessions {
+  background: var(--blue);
+  transform: rotate(1.2deg);
+}
+.solo-stat-capsule.is-correct {
+  background: var(--peach);
+  transform: rotate(-1deg);
+}
+.solo-stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+.solo-stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.solo-stat-capsule .solo-stat-value {
+  font-size: 17px;
+}
+.solo-stat-pill {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  box-shadow: var(--shadow);
+}
+.solo-stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--winner-text);
+}
+
+.solo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 20, 18, 0.56);
+}
+.solo-modal-card {
+  width: min(100%, 380px);
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.solo-modal-badge {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--loser-bg);
+  color: var(--loser-text);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.solo-modal-card h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.solo-modal-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.solo-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+.solo-reset-confirm-button {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--loser-text);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.solo-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.solo-stat-item {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface, var(--bg));
+}
+.solo-stat-item span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.solo-stat-item strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.solo-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface, var(--bg));
+}
+.solo-hud-left,
+.solo-hud-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.solo-hud-meta {
+  display: grid;
+  gap: 2px;
+}
+.solo-hud-meta strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.solo-hud-meta span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.solo-exit-button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.solo-hud-pill {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--bg);
+}
+.solo-hud-pill.is-urgent {
+  border-color: #d9383a;
+  color: #d9383a;
+}
+.solo-hud-pill.is-score {
+  background: var(--ink);
+  color: var(--ink-text);
+  border-color: var(--ink);
+}
+
+.solo-powerups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.solo-powerup-button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.solo-powerup-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.quiz-option.is-eliminated {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.solo-result-panel {
+  display: grid;
+  gap: 16px;
+}
+.solo-result-subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+.solo-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 @media (max-width: 420px) {
   .mode-switcher {
     width: 100%;
@@ -862,5 +1137,15 @@ button:active:not(:disabled) { transform: scale(.97); }
   .solo-level-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+  }
+  .solo-stats-cluster {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  }
+  .solo-stat-pill {
+    grid-column: auto;
+    justify-self: auto;
+  }
+  .solo-result-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

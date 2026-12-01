@@ -38,19 +38,76 @@ export function initialQuiz() {
   };
 }
 
+const SOLO_PROGRESS_STORAGE_KEY = "veriq-solo-progress";
+
 export function initialSoloProgress() {
   return {
     version: 1,
     topics: {
       "pengetahuan-umum": { passedLevels: [], bestScores: {} },
       "biologi-dasar": { passedLevels: [], bestScores: {} },
+      teknologi: { passedLevels: [], bestScores: {} },
+      "sejarah-indonesia": { passedLevels: [], bestScores: {} },
+    },
+    stats: {
+      gamesPlayed: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      bestScore: 0,
     },
   };
+}
+
+export function loadSoloProgress() {
+  const base = initialSoloProgress();
+  try {
+    const raw = window.localStorage.getItem(SOLO_PROGRESS_STORAGE_KEY);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return base;
+
+    const mergedTopics = { ...base.topics };
+    if (parsed.topics && typeof parsed.topics === "object") {
+      for (const [topicId, topicData] of Object.entries(parsed.topics)) {
+        if (!topicData || typeof topicData !== "object") continue;
+        mergedTopics[topicId] = {
+          passedLevels: Array.isArray(topicData.passedLevels) ? topicData.passedLevels : [],
+          bestScores:
+            topicData.bestScores && typeof topicData.bestScores === "object"
+              ? topicData.bestScores
+              : {},
+        };
+      }
+    }
+
+    const rawStats = parsed.stats && typeof parsed.stats === "object" ? parsed.stats : {};
+    return {
+      version: 1,
+      topics: mergedTopics,
+      stats: {
+        gamesPlayed: Number(rawStats.gamesPlayed) || 0,
+        totalAnswered: Number(rawStats.totalAnswered) || 0,
+        totalCorrect: Number(rawStats.totalCorrect) || 0,
+        bestScore: Number(rawStats.bestScore) || 0,
+      },
+    };
+  } catch {
+    return base;
+  }
+}
+
+export function saveSoloProgress(progress) {
+  try {
+    window.localStorage.setItem(SOLO_PROGRESS_STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Keep solo playable when browser storage is unavailable.
+  }
 }
 
 export function initialSolo() {
   return {
     stage: "lobby",
+    mode: "progression",
     topicId: null,
     levelId: null,
     questionIndex: 0,
@@ -61,6 +118,14 @@ export function initialSolo() {
     streak: 0,
     maxStreak: 0,
     correctCount: 0,
+    timeLeft: 20,
+    maxTime: 20,
+    powerUps: {
+      fiftyFifty: 1,
+      skip: 1,
+      extraLife: 1,
+    },
+    eliminatedOptions: [],
     selectedAnswer: null,
     answerSubmitted: false,
     answerFeedback: null,
@@ -80,9 +145,10 @@ export const ui = {
   quiz: initialQuiz(),
   soloView: {
     selectedTopicId: null,
+    practiceMode: false,
     resetConfirmOpen: false,
   },
-  soloProgress: initialSoloProgress(),
+  soloProgress: loadSoloProgress(),
   solo: initialSolo(),
   serverMessage: {
     type: "info",

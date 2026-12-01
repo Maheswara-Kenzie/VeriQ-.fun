@@ -6,7 +6,7 @@ import { syncNavbar } from "./nav-view.js";
 import { syncLobby } from "./lobby-view.js";
 import { syncQuiz } from "./quiz-view.js";
 import { syncAudioControls } from "./audio.js";
-import { soloMenuMarkup } from "./solo-view.js";
+import { soloMenuMarkup, syncSolo } from "./Solo Code/solo-view.js";
 
 function syncHomeMode() {
   const isSolo = ui.homeMode === "singleplayer";
@@ -45,6 +45,7 @@ export function render() {
   if (history) history.innerHTML = historyMarkup();
   syncHistoryCount();
   syncQuiz();
+  syncSolo();
   document.querySelectorAll("[data-stat]").forEach((stat) => {
     const outcome = stat.dataset.stat;
     stat.textContent = String(ui.history.filter((entry) => entry.outcome === outcome).length);

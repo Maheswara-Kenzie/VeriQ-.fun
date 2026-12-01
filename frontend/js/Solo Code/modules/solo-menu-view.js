@@ -1,39 +1,55 @@
-import { ui } from "./state.js";
-import { escapeHtml } from "./escape.js";
-import { SOLO_TOPICS, getSoloTopic } from "./solo-questions.js";
+import { ui } from "../../state.js";
+import { escapeHtml } from "../../escape.js";
+import { SOLO_TOPICS, getSoloTopic } from "../solo-questions.js";
+import {
+  isSoloLevelPassed,
+  isSoloLevelUnlocked,
+  getSoloTopicTotalScore,
+  getSoloLevelBestScore,
+  getSoloStatsSummary,
+} from "./solo-progress.js";
 
-function getTopicProgress(topicId) {
-  const topicData = ui.soloProgress?.topics?.[topicId];
-  return {
-    passedLevels: Array.isArray(topicData?.passedLevels) ? topicData.passedLevels : [],
-    bestScores:
-      topicData?.bestScores && typeof topicData.bestScores === "object"
-        ? topicData.bestScores
-        : {},
-  };
+function statsSummaryMarkup() {
+  const { gamesPlayed, totalAnswered, accuracy, bestScore } = getSoloStatsSummary();
+  return `<section class="solo-stats-cluster" aria-label="Ringkasan statistik singleplayer">
+    <div class="solo-stat-card is-primary">
+      <span class="solo-stat-label">Akurasi</span>
+      <strong class="solo-stat-value">${accuracy}%</strong>
+    </div>
+    <div class="solo-stat-capsule is-sessions">
+      <span class="solo-stat-label">Sesi Main</span>
+      <strong class="solo-stat-value">${gamesPlayed}</strong>
+    </div>
+    <div class="solo-stat-capsule is-correct">
+      <span class="solo-stat-label">Soal Dijawab</span>
+      <strong class="solo-stat-value">${totalAnswered}</strong>
+    </div>
+    <div class="solo-stat-pill">
+      <span class="solo-stat-dot" aria-hidden="true"></span>
+      <span>Skor Terbaik: <strong>${bestScore}</strong></span>
+    </div>
+  </section>`;
 }
 
-export function isSoloLevelPassed(topicId, levelId) {
-  return getTopicProgress(topicId).passedLevels.includes(levelId);
+function resetButtonMarkup() {
+  return `<button class="solo-reset-button" type="button" data-solo-open-reset>
+    Reset Progres
+  </button>`;
 }
 
-export function isSoloLevelUnlocked(topicId, levelId) {
-  if (levelId === 1) return true;
-  return isSoloLevelPassed(topicId, levelId - 1);
-}
-
-export function getSoloTopicTotalScore(topicId) {
-  const { passedLevels, bestScores } = getTopicProgress(topicId);
-  return passedLevels.reduce((total, levelId) => {
-    const score = Number(bestScores[levelId]);
-    return total + (Number.isFinite(score) && score > 0 ? score : 0);
-  }, 0);
-}
-
-export function getSoloLevelBestScore(topicId, levelId) {
-  const { bestScores } = getTopicProgress(topicId);
-  const score = Number(bestScores[levelId]);
-  return Number.isFinite(score) && score > 0 ? score : 0;
+function resetConfirmModalMarkup() {
+  if (!ui.soloView.resetConfirmOpen) return "";
+  return `<div class="solo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="solo-reset-title">
+    <div class="solo-modal-card">
+      <span class="solo-modal-badge">Peringatan</span>
+      <h2 id="solo-reset-title">Reset Progres Singleplayer?</h2>
+      <p>Semua progres level dan statistik singleplayer akan dihapus permanen. Lanjutkan?</p>
+      <div class="solo-modal-actions">
+        <button class="solo-back-button" type="button" data-solo-cancel-reset>Batal</button>
+        <button class="solo-reset-confirm-button" type="button" data-solo-confirm-reset>Ya, Reset</button>
+      </div>
+    </div>
+  </div>`;
 }
 
 function topicCardMarkup(topic) {
@@ -122,13 +138,18 @@ export function soloMenuMarkup() {
   if (!selectedTopic) {
     return `<section class="solo-menu" aria-label="Mode Singleplayer">
       <header class="solo-menu-header">
-        <span class="eyebrow">KUIS PROGRES MANDIRI</span>
-        <h1>Belajar bertahap, <em>naik level</em> tanpa batas waktu.</h1>
-        <p>Pilih subbab di bawah ini. Selesaikan minimal 4 dari 5 soal dengan 2 nyawa untuk membuka level berikutnya.</p>
+        <div class="solo-menu-top-row">
+          <span class="eyebrow">KUIS PROGRES MANDIRI</span>
+          ${resetButtonMarkup()}
+        </div>
+        <h1>Belajar bertahap, <em>naik level</em> dengan fokus.</h1>
+        <p>Pilih subbab di bawah ini. Selesaikan minimal 4 dari 5 soal dengan 2 nyawa dan 20 detik per soal.</p>
       </header>
+      ${statsSummaryMarkup()}
       <div class="solo-topic-grid">
         ${SOLO_TOPICS.map(topicCardMarkup).join("")}
       </div>
+      ${resetConfirmModalMarkup()}
     </section>`;
   }
 
@@ -143,7 +164,10 @@ export function soloMenuMarkup() {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
         <span>Kembali ke Subbab</span>
       </button>
-      <span class="solo-score-pill">${totalScore} poin</span>
+      <div class="solo-drill-actions">
+        ${resetButtonMarkup()}
+        <span class="solo-score-pill">${totalScore} poin</span>
+      </div>
     </div>
     <header class="solo-menu-header solo-topic-detail-header">
       <span class="eyebrow">DAFTAR LEVEL · ${passedCount}/${selectedTopic.levels.length} LULUS</span>
@@ -153,5 +177,6 @@ export function soloMenuMarkup() {
     <div class="solo-level-list">
       ${selectedTopic.levels.map((level) => levelCardMarkup(selectedTopic.id, level)).join("")}
     </div>
+    ${resetConfirmModalMarkup()}
   </section>`;
 }

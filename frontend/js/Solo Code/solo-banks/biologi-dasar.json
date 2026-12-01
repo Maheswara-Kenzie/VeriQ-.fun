@@ -1,0 +1,374 @@
+{
+  "metadata": {
+    "judul": "Bank Soal Kuis - Biologi Dasar",
+    "jumlah_kategori": 1,
+    "level_per_kategori": 5,
+    "soal_per_level": 5,
+    "total_soal": 25,
+    "format_soal": "pilihan_ganda",
+    "bahasa": "id"
+  },
+  "categories": [
+    {
+      "id": "biologi_dasar",
+      "name": "Biologi Dasar",
+      "levels": [
+        {
+          "level": 1,
+          "difficulty": "Sangat mudah",
+          "questions": [
+            {
+              "id": "BD-L1-1",
+              "question": "Organel sel yang berfungsi menghasilkan energi (ATP) adalah...",
+              "options": {
+                "A": "Ribosom",
+                "B": "Mitokondria",
+                "C": "Lisosom",
+                "D": "Nukleus"
+              },
+              "answer": "B",
+              "explanation": "Mitokondria disebut pembangkit energi sel.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L1-2",
+              "question": "Zat hijau daun yang berperan menangkap cahaya matahari disebut...",
+              "options": {
+                "A": "Klorofil",
+                "B": "Stomata",
+                "C": "Kutikula",
+                "D": "Xilem"
+              },
+              "answer": "A",
+              "explanation": "Klorofil terdapat di dalam kloroplas.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L1-3",
+              "question": "Pertukaran gas oksigen dan karbon dioksida pada paru-paru terjadi di...",
+              "options": {
+                "A": "Trakea",
+                "B": "Bronkus",
+                "C": "Alveolus",
+                "D": "Laring"
+              },
+              "answer": "C",
+              "explanation": "Alveolus berdinding tipis dan dikelilingi kapiler darah.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L1-4",
+              "question": "Sel darah merah (eritrosit) berfungsi mengangkut...",
+              "options": {
+                "A": "Karbon dioksida saja",
+                "B": "Antibodi",
+                "C": "Hormon",
+                "D": "Oksigen"
+              },
+              "answer": "D",
+              "explanation": "Eritrosit mengandung hemoglobin yang mengikat oksigen.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L1-5",
+              "question": "Enzim amilase dalam air liur berfungsi memecah...",
+              "options": {
+                "A": "Protein",
+                "B": "Lemak",
+                "C": "Karbohidrat (amilum)",
+                "D": "Vitamin"
+              },
+              "answer": "C",
+              "explanation": "Amilum diubah menjadi maltosa di rongga mulut.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "difficulty": "Mudah",
+          "questions": [
+            {
+              "id": "BD-L2-1",
+              "question": "Struktur yang hanya terdapat pada sel tumbuhan, tidak pada sel hewan, adalah...",
+              "options": {
+                "A": "Ribosom",
+                "B": "Membran sel",
+                "C": "Dinding sel",
+                "D": "Nukleus"
+              },
+              "answer": "C",
+              "explanation": "Dinding sel tersusun dari selulosa.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L2-2",
+              "question": "Hasil fotosintesis adalah...",
+              "options": {
+                "A": "Karbon dioksida dan air",
+                "B": "ATP dan air",
+                "C": "Protein dan karbon dioksida",
+                "D": "Glukosa dan oksigen"
+              },
+              "answer": "D",
+              "explanation": "6CO2 + 6H2O → C6H12O6 + 6O2 dengan bantuan cahaya.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L2-3",
+              "question": "Pembuluh darah yang membawa darah keluar dari jantung ke seluruh tubuh adalah...",
+              "options": {
+                "A": "Arteri",
+                "B": "Vena",
+                "C": "Kapiler",
+                "D": "Pembuluh limfe"
+              },
+              "answer": "A",
+              "explanation": "Arteri berdinding tebal dan elastis.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L2-4",
+              "question": "Bagian otak yang berfungsi mengatur keseimbangan dan koordinasi gerak tubuh adalah...",
+              "options": {
+                "A": "Otak kecil (serebelum)",
+                "B": "Otak besar (serebrum)",
+                "C": "Batang otak",
+                "D": "Hipotalamus"
+              },
+              "answer": "A",
+              "explanation": "Otak kecil mengoordinasi gerakan otot.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L2-5",
+              "question": "Fungsi utama ginjal adalah...",
+              "options": {
+                "A": "Memproduksi empedu",
+                "B": "Menyaring darah dan membentuk urine",
+                "C": "Menyimpan glikogen",
+                "D": "Mencerna lemak"
+              },
+              "answer": "B",
+              "explanation": "Ginjal membuang sisa metabolisme dan menjaga keseimbangan cairan.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "difficulty": "Cukup",
+          "questions": [
+            {
+              "id": "BD-L3-1",
+              "question": "Osmosis adalah perpindahan...",
+              "options": {
+                "A": "Air melalui membran semipermeabel dari larutan hipotonik ke hipertonik",
+                "B": "Zat terlarut dari konsentrasi rendah ke tinggi",
+                "C": "Protein melalui pori inti sel",
+                "D": "Ion dengan bantuan energi ATP"
+              },
+              "answer": "A",
+              "explanation": "Air bergerak menuju larutan dengan konsentrasi zat terlarut lebih tinggi.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L3-2",
+              "question": "Jaringan pengangkut air dan mineral dari akar ke daun pada tumbuhan adalah...",
+              "options": {
+                "A": "Floem",
+                "B": "Xilem",
+                "C": "Epidermis",
+                "D": "Parenkim"
+              },
+              "answer": "B",
+              "explanation": "Floem mengangkut hasil fotosintesis.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L3-3",
+              "question": "Sel darah putih (leukosit) berfungsi untuk...",
+              "options": {
+                "A": "Mengangkut oksigen",
+                "B": "Membantu pembekuan darah",
+                "C": "Pertahanan tubuh terhadap penyakit",
+                "D": "Mengangkut hormon"
+              },
+              "answer": "C",
+              "explanation": "Leukosit antara lain melakukan fagositosis dan membentuk antibodi.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L3-4",
+              "question": "Urutan saluran pencernaan manusia yang benar adalah...",
+              "options": {
+                "A": "Mulut – lambung – kerongkongan – usus halus – usus besar",
+                "B": "Mulut – kerongkongan – usus halus – lambung – usus besar",
+                "C": "Mulut – kerongkongan – lambung – usus besar – usus halus",
+                "D": "Mulut – kerongkongan – lambung – usus halus – usus besar"
+              },
+              "answer": "D",
+              "explanation": "Penyerapan sari makanan terutama terjadi di usus halus.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L3-5",
+              "question": "Hormon insulin berfungsi untuk...",
+              "options": {
+                "A": "Menaikkan kadar gula darah",
+                "B": "Menurunkan kadar gula darah",
+                "C": "Mempercepat detak jantung",
+                "D": "Merangsang pertumbuhan tulang"
+              },
+              "answer": "B",
+              "explanation": "Insulin dihasilkan sel beta pulau Langerhans pankreas.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "difficulty": "Cukup sulit",
+          "questions": [
+            {
+              "id": "BD-L4-1",
+              "question": "Reaksi terang pada fotosintesis berlangsung di...",
+              "options": {
+                "A": "Stroma",
+                "B": "Tilakoid (grana)",
+                "C": "Sitoplasma",
+                "D": "Matriks mitokondria"
+              },
+              "answer": "B",
+              "explanation": "Reaksi gelap (siklus Calvin) berlangsung di stroma.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L4-2",
+              "question": "Glikolisis berlangsung di sitoplasma dan menghasilkan...",
+              "options": {
+                "A": "2 asam piruvat, 2 ATP (netto), dan 2 NADH",
+                "B": "Etanol dan CO2 saja",
+                "C": "30 ATP dan air",
+                "D": "Asetil-KoA dan oksigen"
+              },
+              "answer": "A",
+              "explanation": "Satu molekul glukosa dipecah menjadi dua molekul asam piruvat.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L4-3",
+              "question": "Darah kaya oksigen dari paru-paru masuk ke jantung melalui vena pulmonalis menuju...",
+              "options": {
+                "A": "Atrium kanan",
+                "B": "Ventrikel kanan",
+                "C": "Atrium kiri",
+                "D": "Ventrikel kiri"
+              },
+              "answer": "C",
+              "explanation": "Dari atrium kiri darah mengalir ke ventrikel kiri lalu dipompa ke seluruh tubuh.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L4-4",
+              "question": "Pembentukan urine primer pada nefron terjadi melalui proses...",
+              "options": {
+                "A": "Reabsorpsi",
+                "B": "Augmentasi",
+                "C": "Sekresi",
+                "D": "Filtrasi"
+              },
+              "answer": "D",
+              "explanation": "Filtrasi berlangsung di glomerulus dan kapsul Bowman.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L4-5",
+              "question": "Jalur lengkung refleks yang benar adalah...",
+              "options": {
+                "A": "Reseptor – neuron motorik – neuron konektor – neuron sensorik – efektor",
+                "B": "Reseptor – neuron sensorik – neuron konektor – neuron motorik – efektor",
+                "C": "Efektor – neuron sensorik – neuron konektor – neuron motorik – reseptor",
+                "D": "Reseptor – neuron konektor – neuron sensorik – neuron motorik – efektor"
+              },
+              "answer": "B",
+              "explanation": "Pada refleks, impuls diolah di sumsum tulang belakang tanpa melalui otak.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "difficulty": "Menantang",
+          "questions": [
+            {
+              "id": "BD-L5-1",
+              "question": "Transpor aktif berbeda dari difusi terfasilitasi karena transpor aktif...",
+              "options": {
+                "A": "Tidak memerlukan ATP dan searah gradien konsentrasi",
+                "B": "Hanya untuk molekul air",
+                "C": "Memerlukan ATP dan bergerak melawan gradien konsentrasi",
+                "D": "Tidak melibatkan protein pembawa"
+              },
+              "answer": "C",
+              "explanation": "Contohnya pompa natrium-kalium.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L5-2",
+              "question": "Pertukaran gas di alveolus terjadi melalui proses...",
+              "options": {
+                "A": "Difusi akibat perbedaan tekanan parsial gas",
+                "B": "Osmosis",
+                "C": "Transpor aktif",
+                "D": "Endositosis"
+              },
+              "answer": "A",
+              "explanation": "O2 berdifusi ke darah, CO2 berdifusi ke alveolus.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L5-3",
+              "question": "Stomata membuka ketika sel penjaga...",
+              "options": {
+                "A": "Kehilangan air dan lisis",
+                "B": "Menyerap air sehingga menjadi turgid",
+                "C": "Mengalami plasmolisis",
+                "D": "Berhenti berfotosintesis"
+              },
+              "answer": "B",
+              "explanation": "Tekanan turgor membuat sel penjaga melengkung dan celah stomata terbuka.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L5-4",
+              "question": "Siklus Krebs berlangsung di...",
+              "options": {
+                "A": "Sitoplasma",
+                "B": "Membran dalam mitokondria",
+                "C": "Matriks mitokondria",
+                "D": "Stroma kloroplas"
+              },
+              "answer": "C",
+              "explanation": "Siklus Krebs menghasilkan NADH, FADH2, ATP, dan CO2.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "BD-L5-5",
+              "question": "Kelenjar hipofisis disebut kelenjar pemimpin (master gland) karena...",
+              "options": {
+                "A": "Ukurannya paling besar",
+                "B": "Menghasilkan insulin dan glukagon",
+                "C": "Menghasilkan sel darah",
+                "D": "Hormonnya mengatur sekresi banyak kelenjar endokrin lain"
+              },
+              "answer": "D",
+              "explanation": "Contohnya TSH yang merangsang kelenjar tiroid.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

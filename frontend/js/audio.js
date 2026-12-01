@@ -1,5 +1,13 @@
 const STORAGE_KEY = "veriq-audio";
-const BGM_NOTES = [392, 523, 659, 523, 440, 523, 587, 523];
+const BGM_NOTES = [
+  392, 523, 659, 523, 440, 523, 587, 523,
+  392, 659, 784, 659, 523, 440, 587, 523,
+];
+const BGM_BASS = [130.81, 130.81, 164.81, 164.81, 110.0, 110.0, 146.83, 146.83];
+const BGM_CHORDS = {
+  0: [261.63, 329.63, 392.0],
+  4: [220.0, 261.63, 329.63],
+};
 
 function readSettings() {
   try {
@@ -32,7 +40,7 @@ function persistSettings() {
 function updateMasterGain() {
   if (!masterGain || !context) return;
   masterGain.gain.setTargetAtTime(
-    settings.muted ? 0 : settings.volume * 2,
+    settings.muted ? 0 : settings.volume * 4,
     context.currentTime,
     0.015,
   );
@@ -88,7 +96,17 @@ function startBgm() {
   const playNextNote = () => {
     if (document.hidden || !context) return;
     const startAt = context.currentTime + 0.02;
-    playTone(BGM_NOTES[bgmIndex], 0.3, "triangle", 0.025, startAt);
+    const harmonicIndex = bgmIndex % BGM_BASS.length;
+    playTone(BGM_NOTES[bgmIndex], 0.34, "triangle", 0.024, startAt);
+    if (harmonicIndex % 2 === 0) {
+      playTone(BGM_BASS[harmonicIndex], 0.58, "sine", 0.032, startAt);
+    }
+    const chord = BGM_CHORDS[harmonicIndex];
+    if (chord) {
+      for (const freq of chord) {
+        playTone(freq, 2.2, "sine", 0.011, startAt);
+      }
+    }
     bgmIndex = (bgmIndex + 1) % BGM_NOTES.length;
   };
   playNextNote();

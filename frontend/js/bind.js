@@ -7,6 +7,14 @@ import { clearHistory, toggleHistoryReview } from "./history-view.js";
 import { syncLobby } from "./lobby-view.js";
 import { render } from "./render.js";
 import { activateAudio, playSfx, setVolume, toggleMute } from "./audio.js";
+import {
+  startSoloLevel,
+  selectSoloOption,
+  submitSoloAnswer,
+  useSoloPowerUp,
+  exitSoloToLobby,
+  resetSoloProgress,
+} from "./Solo Code/solo-view.js";
 
 function isMultiplayerActiveInLobby() {
   const socket = refs.activeSocket;
@@ -91,13 +99,65 @@ export function bindPage() {
       render();
       return;
     }
+    if (target.closest("[data-solo-open-reset]")) {
+      ui.soloView.resetConfirmOpen = true;
+      clearNavNotice();
+      render();
+      return;
+    }
+    if (target.closest("[data-solo-cancel-reset]")) {
+      ui.soloView.resetConfirmOpen = false;
+      render();
+      return;
+    }
+    if (target.closest("[data-solo-confirm-reset]")) {
+      resetSoloProgress();
+      return;
+    }
     const soloStartBtn = target.closest("[data-solo-start-level]");
     if (soloStartBtn instanceof HTMLButtonElement) {
       if (isMultiplayerActiveInLobby()) {
         showNavNotice("Putuskan koneksi multiplayer terlebih dahulu di tab Koneksi sebelum bermain Singleplayer.");
         return;
       }
-      showNavNotice("Menu level siap — alur permainan level solo akan diaktifkan pada Tahap B.");
+      const topicId = soloStartBtn.dataset.soloTopicId || ui.soloView.selectedTopicId;
+      const levelId = Number(soloStartBtn.dataset.soloStartLevel);
+      if (topicId && Number.isFinite(levelId)) {
+        clearNavNotice();
+        startSoloLevel(topicId, levelId);
+      }
+      return;
+    }
+    const soloOptionBtn = target.closest("[data-solo-option]");
+    if (soloOptionBtn instanceof HTMLButtonElement) {
+      selectSoloOption(Number(soloOptionBtn.dataset.soloOption));
+      return;
+    }
+    if (target.closest("[data-solo-submit]")) {
+      submitSoloAnswer();
+      return;
+    }
+    const soloPowerUpBtn = target.closest("[data-solo-powerup]");
+    if (soloPowerUpBtn instanceof HTMLButtonElement) {
+      useSoloPowerUp(soloPowerUpBtn.dataset.soloPowerup || "");
+      return;
+    }
+    if (target.closest("[data-solo-exit]")) {
+      exitSoloToLobby();
+      return;
+    }
+    if (target.closest("[data-solo-replay]")) {
+      if (ui.solo.topicId && ui.solo.levelId) {
+        startSoloLevel(ui.solo.topicId, ui.solo.levelId);
+      }
+      return;
+    }
+    const soloNextLevelBtn = target.closest("[data-solo-next-level]");
+    if (soloNextLevelBtn instanceof HTMLButtonElement) {
+      const nextLevelId = Number(soloNextLevelBtn.dataset.soloNextLevel);
+      if (ui.solo.topicId && Number.isFinite(nextLevelId)) {
+        startSoloLevel(ui.solo.topicId, nextLevelId);
+      }
       return;
     }
     const themeBtn = target.closest("[data-theme-toggle]");

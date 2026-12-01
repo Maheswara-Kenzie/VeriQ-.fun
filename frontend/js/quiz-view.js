@@ -41,7 +41,7 @@ export function syncQuiz() {
   const root = document.getElementById("quiz-root");
   if (!root || ui.quiz.stage === "lobby") {
     stamp = "";
-    if (root) root.innerHTML = "";
+    if (root && ui.solo.stage === "lobby") root.innerHTML = "";
     if (timerInterval !== null) {
       window.clearInterval(timerInterval);
       timerInterval = null;

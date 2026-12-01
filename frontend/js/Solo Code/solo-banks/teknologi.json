@@ -1,0 +1,374 @@
+{
+  "metadata": {
+    "judul": "Bank Soal Kuis - Teknologi",
+    "jumlah_kategori": 1,
+    "level_per_kategori": 5,
+    "soal_per_level": 5,
+    "total_soal": 25,
+    "format_soal": "pilihan_ganda",
+    "bahasa": "id"
+  },
+  "categories": [
+    {
+      "id": "teknologi",
+      "name": "Teknologi",
+      "levels": [
+        {
+          "level": 1,
+          "difficulty": "Sulit",
+          "questions": [
+            {
+              "id": "TK-L1-1",
+              "question": "Struktur data yang paling cocok untuk antrean prioritas yang efisien adalah...",
+              "options": {
+                "A": "Array tak terurut",
+                "B": "Heap",
+                "C": "Linked list biasa",
+                "D": "Stack"
+              },
+              "answer": "B",
+              "explanation": "Heap memberi insert dan extract O(log n).",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L1-2",
+              "question": "Bentuk normal ketiga (3NF) menghilangkan...",
+              "options": {
+                "A": "Ketergantungan transitif",
+                "B": "Ketergantungan fungsional parsial",
+                "C": "Atribut multinilai",
+                "D": "Semua redundansi"
+              },
+              "answer": "A",
+              "explanation": "Atribut non-kunci tidak boleh bergantung pada atribut non-kunci lain.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L1-3",
+              "question": "Perbedaan container Docker dengan mesin virtual adalah container...",
+              "options": {
+                "A": "Memiliki kernel sendiri penuh",
+                "B": "Berbagi kernel dengan host",
+                "C": "Tidak dapat diisolasi",
+                "D": "Selalu lebih lambat saat start"
+              },
+              "answer": "B",
+              "explanation": "Container mengisolasi proses, tidak memvirtualisasi perangkat keras.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L1-4",
+              "question": "Metode HTTP yang secara spesifikasi bersifat idempoten adalah...",
+              "options": {
+                "A": "CONNECT",
+                "B": "POST",
+                "C": "PATCH",
+                "D": "PUT"
+              },
+              "answer": "D",
+              "explanation": "PUT berulang menghasilkan keadaan akhir yang sama.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L1-5",
+              "question": "AES adalah algoritma...",
+              "options": {
+                "A": "Enkripsi asimetris",
+                "B": "Fungsi hash",
+                "C": "Tanda tangan digital",
+                "D": "Enkripsi simetris berbasis blok"
+              },
+              "answer": "D",
+              "explanation": "AES memakai blok 128 bit dengan kunci 128/192/256 bit.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "difficulty": "Sangat sulit",
+          "questions": [
+            {
+              "id": "TK-L2-1",
+              "question": "Menurut teorema CAP, saat terjadi partisi jaringan sistem terdistribusi harus memilih antara...",
+              "options": {
+                "A": "Kecepatan dan biaya",
+                "B": "Skalabilitas dan latensi",
+                "C": "Keamanan dan privasi",
+                "D": "Konsistensi dan ketersediaan"
+              },
+              "answer": "D",
+              "explanation": "Partition tolerance dianggap wajib sehingga pilihannya C atau A.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L2-2",
+              "question": "Algoritma Dijkstra tidak dapat menangani graf dengan...",
+              "options": {
+                "A": "Graf berarah",
+                "B": "Bobot sisi negatif",
+                "C": "Siklus positif",
+                "D": "Lebih dari 100 simpul"
+              },
+              "answer": "B",
+              "explanation": "Bobot negatif memerlukan Bellman-Ford.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L2-3",
+              "question": "Manakah yang BUKAN salah satu dari empat kondisi Coffman untuk deadlock?",
+              "options": {
+                "A": "Hold and wait",
+                "B": "Starvation",
+                "C": "Circular wait",
+                "D": "Mutual exclusion"
+              },
+              "answer": "B",
+              "explanation": "Empat kondisi: mutual exclusion, hold and wait, no preemption, circular wait.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L2-4",
+              "question": "Pada TLS modern, kunci sesi simetris umumnya dihasilkan melalui pertukaran kunci...",
+              "options": {
+                "A": "ROT13",
+                "B": "(EC)DHE (Diffie-Hellman)",
+                "C": "CRC32",
+                "D": "Base64"
+              },
+              "answer": "B",
+              "explanation": "Ephemeral Diffie-Hellman memberi forward secrecy.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L2-5",
+              "question": "Teknik yang paling tepat untuk mengurangi overfitting pada jaringan saraf adalah...",
+              "options": {
+                "A": "Mengurangi data latih",
+                "B": "Menghapus data validasi",
+                "C": "Regularisasi seperti dropout atau L2",
+                "D": "Menambah epoch tanpa batas"
+              },
+              "answer": "C",
+              "explanation": "Regularisasi membatasi kompleksitas model.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "difficulty": "Ahli",
+          "questions": [
+            {
+              "id": "TK-L3-1",
+              "question": "Kompleksitas waktu self-attention standar pada Transformer terhadap panjang sekuens n adalah...",
+              "options": {
+                "A": "O(n^2)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n log n)"
+              },
+              "answer": "A",
+              "explanation": "Setiap token menghitung atensi ke semua token lain.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L3-2",
+              "question": "Cluster Raft dengan 5 node dapat tetap berfungsi dengan maksimal berapa node yang gagal?",
+              "options": {
+                "A": "3",
+                "B": "1",
+                "C": "2",
+                "D": "4"
+              },
+              "answer": "C",
+              "explanation": "Mayoritas (3 dari 5) harus tetap hidup.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L3-3",
+              "question": "Parser LL(1) tidak dapat menangani tata bahasa yang mengandung...",
+              "options": {
+                "A": "Epsilon di akhir",
+                "B": "Rekursi kanan",
+                "C": "Rekursi kiri",
+                "D": "Terminal"
+              },
+              "answer": "C",
+              "explanation": "Rekursi kiri membuat prediktor berulang tanpa batas.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L3-4",
+              "question": "Level isolasi transaksi standar SQL terendah yang mencegah phantom read adalah...",
+              "options": {
+                "A": "Serializable",
+                "B": "Read Committed",
+                "C": "Repeatable Read",
+                "D": "Read Uncommitted"
+              },
+              "answer": "A",
+              "explanation": "Menurut standar SQL, hanya Serializable yang mencegah phantom.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L3-5",
+              "question": "Serangan birthday mengurangi upaya menemukan tabrakan hash n-bit menjadi sekitar...",
+              "options": {
+                "A": "2^(n/2)",
+                "B": "n^2",
+                "C": "2^n",
+                "D": "2^(n-1)"
+              },
+              "answer": "A",
+              "explanation": "Berdasarkan paradoks ulang tahun.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "difficulty": "Spesialis",
+          "questions": [
+            {
+              "id": "TK-L4-1",
+              "question": "Teorema Rice menyatakan bahwa...",
+              "options": {
+                "A": "Properti sintaksis tak dapat dicek",
+                "B": "Semua program berhenti",
+                "C": "Setiap properti semantik non-trivial dari program tidak dapat diputuskan",
+                "D": "Masalah SAT tidak di NP"
+              },
+              "answer": "C",
+              "explanation": "Dasar ketakputusan analisis program umum.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L4-2",
+              "question": "Bloom filter dapat menghasilkan...",
+              "options": {
+                "A": "Keduanya",
+                "B": "False positive tetapi tidak false negative",
+                "C": "False negative tetapi tidak false positive",
+                "D": "Tidak keduanya"
+              },
+              "answer": "B",
+              "explanation": "Elemen yang sudah dimasukkan selalu terdeteksi.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L4-3",
+              "question": "Algoritma Grover mempercepat pencarian tak terstruktur dari O(N) menjadi...",
+              "options": {
+                "A": "O(log N)",
+                "B": "O(N log N)",
+                "C": "O(√N)",
+                "D": "O(1)"
+              },
+              "answer": "C",
+              "explanation": "Percepatan kuadratik pada komputer kuantum.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L4-4",
+              "question": "Konsensus Byzantine dengan n node dapat menoleransi f node jahat jika...",
+              "options": {
+                "A": "n ≥ 4f",
+                "B": "n ≥ f + 1",
+                "C": "n ≥ 3f + 1",
+                "D": "n ≥ 2f + 1"
+              },
+              "answer": "C",
+              "explanation": "Batas klasik Lamport-Shostak-Pease.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L4-5",
+              "question": "Menurut hukum Amdahl, jika 95% program dapat diparalelkan, speedup maksimum teoretisnya adalah...",
+              "options": {
+                "A": "20 kali",
+                "B": "95 kali",
+                "C": "19 kali",
+                "D": "Tak terhingga"
+              },
+              "answer": "A",
+              "explanation": "Speedup maks = 1/(1 - 0,95) = 20.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "difficulty": "Master",
+          "questions": [
+            {
+              "id": "TK-L5-1",
+              "question": "Jika terbukti ada algoritma waktu polinomial untuk masalah SAT, maka...",
+              "options": {
+                "A": "P ≠ NP",
+                "B": "Semua masalah NP-hard menjadi tak terputuskan",
+                "C": "P = NP",
+                "D": "Semua masalah menjadi O(1)"
+              },
+              "answer": "C",
+              "explanation": "SAT bersifat NP-complete (Cook–Levin), sehingga seluruh kelas NP ikut terselesaikan dalam waktu polinomial.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L5-2",
+              "question": "Ukuran bukti keanggotaan (Merkle proof) sebuah data pada pohon Merkle dengan n daun adalah...",
+              "options": {
+                "A": "O(log n)",
+                "B": "O(n)",
+                "C": "O(1)",
+                "D": "O(n^2)"
+              },
+              "answer": "A",
+              "explanation": "Cukup menyertakan hash saudara di setiap level jalur dari daun ke akar.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L5-3",
+              "question": "CRDT (Conflict-free Replicated Data Types) menjamin...",
+              "options": {
+                "A": "Linearizability pada semua operasi",
+                "B": "Sistem tanpa replikasi",
+                "C": "Latensi nol",
+                "D": "Strong eventual consistency tanpa koordinasi terpusat"
+              },
+              "answer": "D",
+              "explanation": "Replika yang menerima kumpulan update sama akan konvergen ke keadaan yang sama.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L5-4",
+              "question": "Algoritma Shor pada komputer kuantum terutama mengancam...",
+              "options": {
+                "A": "AES-256",
+                "B": "RSA dan kriptografi kurva eliptik",
+                "C": "Fungsi hash SHA-256 secara langsung",
+                "D": "Pengodean Base64"
+              },
+              "answer": "B",
+              "explanation": "Faktorisasi dan logaritma diskret dapat diselesaikan dalam waktu polinomial.",
+              "type": "pilihan_ganda"
+            },
+            {
+              "id": "TK-L5-5",
+              "question": "Y combinator dalam kalkulus lambda berguna untuk...",
+              "options": {
+                "A": "Mengalokasikan memori",
+                "B": "Mengenkripsi ekspresi",
+                "C": "Mendefinisikan rekursi tanpa penamaan fungsi",
+                "D": "Mengompilasi ke kode mesin"
+              },
+              "answer": "C",
+              "explanation": "Y combinator mencari titik tetap suatu fungsi sehingga rekursi dapat dibuat anonim.",
+              "type": "pilihan_ganda"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
