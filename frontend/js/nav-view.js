@@ -26,7 +26,7 @@ export function clearNavNotice() {
 }
 
 export function navigateTo(tab, { focusName = false } = {}) {
-  if (ui.quiz.stage !== "lobby") {
+  if (ui.quiz.stage !== "lobby" || ui.solo.stage !== "lobby") {
     showNavNotice("Anda tidak dapat berpindah halaman pada saat kuis berlangsung.");
     return;
   }
@@ -46,7 +46,7 @@ export function navigateTo(tab, { focusName = false } = {}) {
 }
 
 export function syncNavbar() {
-  const locked = ui.quiz.stage !== "lobby";
+  const locked = ui.quiz.stage !== "lobby" || ui.solo.stage !== "lobby";
   const nav = document.querySelector(".bottom-nav");
   if (nav) nav.hidden = locked;
   document.querySelectorAll("[data-nav]").forEach((button) => {

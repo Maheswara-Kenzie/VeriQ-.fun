@@ -1,12 +1,23 @@
-import { ui } from "./state.js";
+import { ui, refs } from "./state.js";
 import { connectPlayer } from "./connect.js";
 import { disconnectPlayer, returnToLobby } from "./disconnect.js";
 import { submitAnswer, confirmAnswer, findMatchAgain } from "./actions.js";
-import { navigateTo } from "./nav-view.js";
+import { clearNavNotice, navigateTo, showNavNotice } from "./nav-view.js";
 import { clearHistory, toggleHistoryReview } from "./history-view.js";
 import { syncLobby } from "./lobby-view.js";
 import { render } from "./render.js";
 import { activateAudio, playSfx, setVolume, toggleMute } from "./audio.js";
+
+function isMultiplayerActiveInLobby() {
+  const socket = refs.activeSocket;
+  const socketBusy =
+    socket &&
+    (socket.readyState === WebSocket.OPEN ||
+      socket.readyState === WebSocket.CONNECTING);
+  return Boolean(
+    socketBusy || ui.connected[1] || ui.serverMessage.status === "waiting",
+  );
+}
 
 export function bindPage() {
   document.addEventListener("veriq:rematch-exit", () => returnToLobby());
@@ -54,6 +65,39 @@ export function bindPage() {
     const navBtn = target.closest("[data-nav]");
     if (navBtn instanceof HTMLElement) {
       navigateTo(navBtn.dataset.nav);
+      return;
+    }
+    const homeModeBtn = target.closest("[data-home-mode]");
+    if (homeModeBtn instanceof HTMLElement) {
+      const nextMode = homeModeBtn.dataset.homeMode;
+      if (nextMode === "multiplayer" || nextMode === "singleplayer") {
+        ui.homeMode = nextMode;
+        clearNavNotice();
+        render();
+      }
+      return;
+    }
+    const soloTopicBtn = target.closest("[data-solo-topic]");
+    if (soloTopicBtn instanceof HTMLElement) {
+      ui.soloView.selectedTopicId = soloTopicBtn.dataset.soloTopic || null;
+      clearNavNotice();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (target.closest("[data-solo-back-topics]")) {
+      ui.soloView.selectedTopicId = null;
+      clearNavNotice();
+      render();
+      return;
+    }
+    const soloStartBtn = target.closest("[data-solo-start-level]");
+    if (soloStartBtn instanceof HTMLButtonElement) {
+      if (isMultiplayerActiveInLobby()) {
+        showNavNotice("Putuskan koneksi multiplayer terlebih dahulu di tab Koneksi sebelum bermain Singleplayer.");
+        return;
+      }
+      showNavNotice("Menu level siap — alur permainan level solo akan diaktifkan pada Tahap B.");
       return;
     }
     const themeBtn = target.closest("[data-theme-toggle]");

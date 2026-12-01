@@ -1,3 +1,25 @@
+<div class="mode-switcher" role="tablist" aria-label="Pilih mode permainan">
+  <button
+    class="mode-tab is-active"
+    type="button"
+    role="tab"
+    aria-selected="true"
+    data-home-mode="multiplayer"
+  >
+    Multiplayer
+  </button>
+  <button
+    class="mode-tab"
+    type="button"
+    role="tab"
+    aria-selected="false"
+    data-home-mode="singleplayer"
+  >
+    Singleplayer
+  </button>
+</div>
+
+<div id="home-multiplayer-panel" data-mode-panel="multiplayer" role="tabpanel">
 <header class="hero-intro">
   <span class="eyebrow">KUIS 1V1 REAL TIME ONLINE</span>
   <h1>Tantang temanmu,</em><br><span class="muted-word">menangkan</span><em> permainan!</em></h1>
@@ -41,3 +63,6 @@
     </div>
   </article>
 </section>
+</div>
+
+<div id="home-singleplayer-panel" data-mode-panel="singleplayer" role="tabpanel" hidden></div>

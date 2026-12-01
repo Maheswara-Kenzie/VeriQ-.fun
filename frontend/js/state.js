@@ -38,13 +38,52 @@ export function initialQuiz() {
   };
 }
 
+export function initialSoloProgress() {
+  return {
+    version: 1,
+    topics: {
+      "pengetahuan-umum": { passedLevels: [], bestScores: {} },
+      "biologi-dasar": { passedLevels: [], bestScores: {} },
+    },
+  };
+}
+
+export function initialSolo() {
+  return {
+    stage: "lobby",
+    topicId: null,
+    levelId: null,
+    questionIndex: 0,
+    totalQuestions: 5,
+    lives: 2,
+    maxLives: 2,
+    score: 0,
+    streak: 0,
+    maxStreak: 0,
+    correctCount: 0,
+    selectedAnswer: null,
+    answerSubmitted: false,
+    answerFeedback: null,
+    questionResults: {},
+    passed: false,
+    lifeBonus: 0,
+  };
+}
+
 export const ui = {
   activeTab: "hero",
+  homeMode: "multiplayer",
   navNotice: "",
   names: { 1: "" },
   connected: { 1: false },
   canFindAgain: false,
   quiz: initialQuiz(),
+  soloView: {
+    selectedTopicId: null,
+    resetConfirmOpen: false,
+  },
+  soloProgress: initialSoloProgress(),
+  solo: initialSolo(),
   serverMessage: {
     type: "info",
     status: "info",
