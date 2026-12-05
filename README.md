@@ -9,7 +9,7 @@
 
 **VeriQ.fun** adalah kuis pilihan ganda untuk duel dua pemain dan latihan mandiri, langsung di browser.
 
-[Fitur](#-fitur) · [Mode Permainan](#-mode-permainan) · [Mulai Cepat](#-mulai-cepat) · [Deploy](#-deploy-ke-render) · [Struktur](#-struktur-proyek)
+[Fitur](#-fitur) · [Mode Permainan](#-mode-permainan) · [Mulai Cepat](#-mulai-cepat) · [Deploy](#-deploy-ke-railway) · [Struktur](#-struktur-proyek)
 
 </div>
 
@@ -89,22 +89,14 @@ ws://127.0.0.1:8000/ws?player_name=Nama
 
 Pada situs HTTPS, klien otomatis memakai koneksi aman (`wss://`).
 
-## ☁️ Deploy ke Render
+## ☁️ Deploy ke Railway
 
-Buat **Web Service** baru dari repositori ini dengan pengaturan berikut:
+1. Push repositori ini ke GitHub.
+2. Di Railway, pilih **New Project → Deploy from GitHub repo**, lalu pilih repositori.
+3. Biarkan **Root Directory** kosong. `railway.json` mengatur build, start command, health check, dan restart otomatis.
+4. Setelah deploy berhasil, buka **Settings → Networking → Generate Domain**.
 
-| Pengaturan | Nilai |
-| --- | --- |
-| Language | Python 3 |
-| Root Directory | *(kosongkan)* |
-| Build Command | `pip install -r backend/requirements.txt` |
-| Start Command | `uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT` |
-| Instance Type | Free |
-
-Tidak perlu environment variable tambahan.
-
-> [!TIP]
-> Layanan gratis akan tidur setelah 15 menit tanpa trafik, jadi bukaan pertama bisa memakan waktu sekitar 1 menit.
+Railway memasang dependensi dari `requirements.txt` di root, yang menunjuk ke `backend/requirements.txt`. Aplikasi menyajikan frontend dan WebSocket pada domain yang sama; tidak perlu variabel environment tambahan.
 
 ## 📁 Struktur Proyek
 
