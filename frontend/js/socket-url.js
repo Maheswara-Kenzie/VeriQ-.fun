@@ -6,5 +6,8 @@ export function socketUrl(name, playerSession = null) {
     query.set("player_id", playerSession.playerId);
     query.set("session_token", playerSession.sessionToken);
   }
-  return `${protocol}//${hostname}:8000/ws?${query}`;
+
+  const isLocal = ["localhost", "127.0.0.1"].includes(hostname);
+  const host = isLocal ? `${hostname}:8000` : location.host;
+  return `${protocol}//${host}/ws?${query}`;
 }
