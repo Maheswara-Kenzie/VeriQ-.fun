@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=D7EB9A&height=200&section=header&text=VeriQ.fun&fontSize=60&fontColor=151515&fontAlignY=35&desc=Kuis%201v1%20Real-time%20%7C%20Singleplayer%20%7C%20Riwayat%20%26%20Pembahasan&descSize=16&descAlignY=58" alt="VeriQ.fun" />
+<img width="100%" src="banner.png" alt="VeriQ.fun" />
 
 ![Platform](https://img.shields.io/badge/Platform-Web-6366F1?style=flat-square)
 ![Mode](https://img.shields.io/badge/Mode-1v1%20%26%20Singleplayer-009688?style=flat-square)
@@ -21,7 +21,7 @@
 | :-: | --- | --- |
 | ⚔️ | **Matchmaking 1v1** | Antrean otomatis memasangkan dua pemain ke satu room. |
 | 🏃 | **Progres mandiri** | Tiap pemain menjawab dengan kecepatannya sendiri. |
-| ⏱️ | **Timer pertandingan** | Hitung mundur selama lima menit. |
+| ⏱️ | **Timer pertandingan** | Hitung mundur lima menit. |
 | 🟢 | **Status jawaban langsung** | Tracker lima soal menampilkan jawaban benar dan salah kedua pemain. |
 | 🏆 | **Penentuan pemenang** | Skor jadi penentu utama. Jika seri, durasi penyelesaian jadi *tie-breaker*. |
 | 📚 | **Singleplayer** | Latihan dengan bank soal lokal dalam beberapa kategori. |
