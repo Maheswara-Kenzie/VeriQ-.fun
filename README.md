@@ -1,101 +1,124 @@
-﻿<div align="center">
-
-# ⚡ VeriQ.fun — Multiplayer Quiz
-
-**Beat your friends in your field.**
-
-Aplikasi kuis **multiplayer 1v1 real-time** berbasis web yang mempertemukan dua pemain secara otomatis melalui WebSocket, dilengkapi dengan papan skor langsung, timer hitung mundur 5 menit, progres mandiri (*per-player progression*), tombol konfirmasi "Selanjutnya", indikator 5 bulatan status jawaban (*5-dot tracker*), tampilan layar tunggu (*waiting screen*), serta sistem *tie-breaker* berbasis durasi penyelesaian tercepat tanpa hasil seri.
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/FastAPI-0.143.0-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/WebSocket-Real--Time-6366F1?style=for-the-badge&logo=socketdotio&logoColor=white" alt="WebSocket" />
-  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="Frontend" />
-</p>
-
-<p>
-  <a href="#-tentang-aplikasi">Tentang</a> •
-  <a href="#-fitur-utama">Fitur</a> •
-  <a href="#%EF%B8%8F-alur-permainan">Alur Permainan</a> •
-  <a href="#-struktur-proyek">Struktur Proyek</a> •
-  <a href="#-cara-menjalankan">Cara Menjalankan</a> •
-  <a href="#-protokol-websocket">Protokol WebSocket</a>
-</p>
-
+<div align="center">
+  <h1>VeriQ.fun</h1>
+  <p><strong>Duel kuis 1v1 real-time atau latihan mandiri di browser.</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.10%2B-36485f?style=for-the-badge&labelColor=26364b&logo=python&logoColor=38bdf8" alt="Python 3.10 atau lebih baru" />
+    <img src="https://img.shields.io/badge/FastAPI-Backend-36485f?style=for-the-badge&labelColor=26364b&logo=fastapi&logoColor=38bdf8" alt="FastAPI backend" />
+    <img src="https://img.shields.io/badge/WebSocket-Real--time-36485f?style=for-the-badge&labelColor=26364b&logo=socketdotio&logoColor=38bdf8" alt="WebSocket real-time" />
+    <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-36485f?style=for-the-badge&labelColor=26364b&logo=javascript&logoColor=38bdf8" alt="Frontend HTML, CSS, dan JavaScript" />
+  </p>
+  <p><code>Multiplayer 1v1</code> <code>Singleplayer</code> <code>Riwayat dan pembahasan</code></p>
 </div>
 
----
+VeriQ.fun adalah kuis pilihan ganda untuk duel dua pemain dan latihan mandiri. Mode multiplayer memasangkan pemain melalui antrean otomatis; mode singleplayer memakai bank soal lokal di browser.
 
-## 📖 Tentang Aplikasi
+## Daftar Isi
 
-**VeriClash** adalah platform duel kuis interaktif dua pemain yang berjalan secara *real-time* di browser. Pemain memasukkan nama panggilan, menekan tombol **Connect**, dan sistem *matchmaking* otomatis memasangkan pemain ke dalam room 1v1.
-
-Setiap pertandingan memuat **5 soal pilihan ganda** acak. Pemain dapat menjawab secara independen tanpa harus menunggu lawan menjawab terlebih dahulu, menggunakan tombol **"Selanjutnya"** untuk konfirmasi jawaban. Jika waktu habis atau pemain selesai lebih dulu, tersedia layar tunggu (*waiting screen*) interaktif dengan timer yang tetap berjalan mundur.
-
----
-
-## ✨ Fitur Utama
-
-| Fitur | Deskripsi |
-| :--- | :--- |
-| 🎯 **Auto Matchmaking 1v1** | Antrean otomatis berbasis `asyncio.Lock` yang langsung memasangkan dua pemain ke dalam satu *game room*. |
-| ⚡ **Komunikasi Real-Time (WebSocket)** | Pertukaran event antara klien dan server melalui endpoint `/ws`. |
-| ⏱️ **Timer Hitung Mundur 5 Menit** | Timer *countdown* 05:00 yang terintegrasi di layar soal maupun layar tunggu (*waiting screen*). |
-| 🚶 **Progres Mandiri (*Per-Player Progression*)** | Pemain dapat mengerjakan soal sesuai kecepatan masing-masing dan menekan tombol **"Selanjutnya"** untuk verifikasi dan lanjut ke soal berikutnya tanpa terikat gerakan lawan. |
-| 🟢🔴 **Indikator 5 Bulatan Status Jawaban** | Menampilkan 5 bulatan untuk kedua pemain (kosong, ceklis hijau `✓` jika benar, silang merah `✕` jika salah) yang diperbarui secara langsung. |
-| ⏳ **Layar Tunggu Interaktif** | Jika selesai lebih dulu, pemain dibawa ke layar *"Menunggu hasil lawan..."* lengkap dengan timer dan status bulatan jawaban kedua pemain. |
-| 🏁 **Sistem Tie-Breaker Durasi Penyelesaian** | Jika skor kedua pemain sama, pemenang ditentukan secara otomatis melalui **durasi waktu penyelesaian tercepat** (tidak ada hasil seri). |
-| 📚 **Riwayat Pertandingan & Pembahasan** | Rekaman riwayat 50 pertandingan terakhir di lokal browser lengkap dengan soal, jawaban Anda, dan kunci **Jawaban Benar**. |
+- [Fitur Utama](#fitur-utama)
+- [Persyaratan](#persyaratan)
+- [Instalasi](#instalasi)
+- [Menjalankan Server](#menjalankan-server)
+- [Multiplayer dan WebSocket](#multiplayer-dan-websocket)
+- [Singleplayer](#singleplayer)
+- [Riwayat dan Pembahasan](#riwayat-dan-pembahasan)
+- [Struktur Proyek](#struktur-proyek)
+- [Kredit](#kredit)
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## Fitur Utama
 
-- **Backend:** Python, FastAPI, Uvicorn, WebSockets, `asyncio`, durasi presisi `time.time()`
-- **Frontend:** Semantic HTML5, Modular CSS3, Vanilla ES Modules (`frontend/js/`)
-- **Layanan Statis:** FastAPI `StaticFiles` di root `/`
+| Fitur | Keterangan |
+| --- | --- |
+| Matchmaking 1v1 | Antrean otomatis memasangkan dua pemain ke satu room. |
+| Progres mandiri | Setiap pemain menjawab soal dengan kecepatannya sendiri. |
+| Timer pertandingan | Hitung mundur lima menit. |
+| Status jawaban langsung | Tracker lima soal memperlihatkan jawaban benar dan salah kedua pemain. |
+| Penentuan pemenang | Skor menjadi penentu utama; jika skor sama, durasi penyelesaian menjadi tie-breaker. |
+| Mode singleplayer | Latihan dengan bank soal lokal dalam beberapa kategori. |
+| Riwayat pertandingan | Simpan hingga 50 pertandingan terakhir di browser, beserta jawaban dan pembahasan soal. |
 
----
+## Persyaratan
 
-## 🚀 Cara Menjalankan
-
-### Prasyarat
-- **Python 3.10+** (disarankan Python 3.11+)
+- Python 3.10 atau lebih baru
 - `pip`
+- Node.js dan npm hanya jika ingin menjalankan frontend melalui Vite
 
-### 1. Clone Repositori
+## Instalasi
+
+Clone repositori, lalu pasang dependensi backend:
+
 ```bash
 git clone https://github.com/Setyakenn/VeriQ-.Fun.git
-cd multiplayer-quiz
-```
-
-### 2. Buat Virtual Environment & Install Dependensi
-```bash
-cd backend
+cd VeriQ-.Fun/backend
 python -m venv .venv
 ```
 
-Aktifkan virtual environment (Windows PowerShell):
+Aktifkan virtual environment:
+
 ```powershell
+# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependensi:
 ```bash
-pip install -r requirements.txt
+# macOS atau Linux
+source .venv/bin/activate
 ```
 
-### 3. Jalankan Server
+Pasang dependensi:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Menjalankan Server
+
+Jalankan perintah dari folder `backend`:
+
 ```bash
 uvicorn main:app --reload
 ```
 
-Server berjalan di **`http://127.0.0.1:8000`**.
+Frontend disajikan oleh FastAPI. Buka `http://127.0.0.1:8000`. Status backend tersedia di `http://127.0.0.1:8000/health`.
 
----
+## Multiplayer dan WebSocket
 
-<div align="center">
+Pemain memasukkan nama lalu tersambung ke antrean. Saat dua pemain tersedia, server memasangkan mereka ke room yang sama. Pertukaran status pertandingan berlangsung real-time melalui endpoint `/ws`.
 
-Dibuat oleh **[Maheswara Kenzie](https://github.com/Maheswara-Kenzie)**
+Di lingkungan lokal, alamat koneksi berbentuk:
 
-</div>
+```text
+ws://127.0.0.1:8000/ws?player_name=Nama
+```
+
+Pada situs HTTPS, klien memakai WebSocket aman (`wss://`).
+
+## Singleplayer
+
+Mode singleplayer memakai bank soal yang disimpan di `frontend/js/Solo Code/solo-banks/`. Kategori yang tersedia: Biologi Dasar, Pengetahuan Umum, Sejarah Indonesia, dan Teknologi.
+
+## Riwayat dan Pembahasan
+
+Riwayat menyimpan hingga 50 pertandingan terakhir di browser. Setiap pertandingan memuat hasil dan pembahasan jawaban per soal. Data riwayat tersimpan lokal pada browser yang digunakan.
+
+## Struktur Proyek
+
+```text
+backend/
+  app/                  Logika matchmaking, room, dan soal multiplayer
+  main.py               Aplikasi FastAPI dan layanan file frontend
+  requirements.txt      Dependensi Python
+frontend/
+  css/                  Stylesheet
+  js/                   Logika antarmuka dan permainan
+    Solo Code/
+      modules/          Modul permainan singleplayer
+      solo-banks/       Bank soal singleplayer
+  partials/             Bagian HTML antarmuka
+  index.html            Halaman utama
+```
+
+## Kredit
+
+Dibuat oleh [Maheswara Kenzie](https://github.com/Maheswara-Kenzie).
