@@ -21,7 +21,7 @@
 | :-: | --- | --- |
 | ⚔️ | **Matchmaking 1v1** | Antrean otomatis memasangkan dua pemain ke satu room. |
 | 🏃 | **Progres mandiri** | Tiap pemain menjawab dengan kecepatannya sendiri. |
-| ⏱️ | **Timer pertandingan** | Hitung mundur lima menit. |
+| ⏱️ | **Timer pertandingan** | Hitung mundur selama lima menit. |
 | 🟢 | **Status jawaban langsung** | Tracker lima soal menampilkan jawaban benar dan salah kedua pemain. |
 | 🏆 | **Penentuan pemenang** | Skor jadi penentu utama. Jika seri, durasi penyelesaian jadi *tie-breaker*. |
 | 📚 | **Singleplayer** | Latihan dengan bank soal lokal dalam beberapa kategori. |
