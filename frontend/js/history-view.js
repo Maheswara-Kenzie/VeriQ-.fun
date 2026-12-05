@@ -192,7 +192,7 @@ export function historyMarkup() {
     return `<div class="activity-card">
       <div class="empty-state">
         <strong>Belum ada riwayat pertandingan</strong>
-        <p>Selesaikan duel kuis 1v1 terlebih dahulu untuk melihat catatan kemenangan dan pembahasan soal di sini.</p>
+        <p>Selesaikan duel kuis 1v1 terlebih dahulu untuk melihat catatan kemenangan/kekalahan serta pembahasan soal di sini.</p>
         <div class="history-empty-action">
           <button class="hero-play-button" type="button" data-go-connect>Mulai bermain <span aria-hidden="true">&#x2197;</span></button>
         </div>

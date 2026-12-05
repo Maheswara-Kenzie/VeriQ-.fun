@@ -10,11 +10,17 @@ import { soloMenuMarkup, syncSolo } from "./Solo Code/solo-view.js";
 
 function syncHomeMode() {
   const isSolo = ui.homeMode === "singleplayer";
+  document.body.classList.toggle("singleplayer-mode", isSolo);
+  const bottomNav = document.querySelector(".bottom-nav");
+  if (bottomNav instanceof HTMLElement) {
+    bottomNav.classList.toggle("is-hidden-for-singleplayer", isSolo);
+    bottomNav.inert = isSolo;
+  }
   document.querySelectorAll("[data-home-mode]").forEach((button) => {
     if (!(button instanceof HTMLButtonElement)) return;
     const active = button.dataset.homeMode === ui.homeMode;
     button.classList.toggle("is-active", active);
-    button.setAttribute("aria-selected", String(active));
+    button.setAttribute("aria-pressed", String(active));
   });
   const mpPanel = document.getElementById("home-multiplayer-panel");
   const spPanel = document.getElementById("home-singleplayer-panel");

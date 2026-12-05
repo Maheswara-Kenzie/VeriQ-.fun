@@ -42,8 +42,8 @@ function resetConfirmModalMarkup() {
   return `<div class="solo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="solo-reset-title">
     <div class="solo-modal-card">
       <span class="solo-modal-badge">Peringatan</span>
-      <h2 id="solo-reset-title">Reset Progres Singleplayer?</h2>
-      <p>Semua progres level dan statistik singleplayer akan dihapus permanen. Lanjutkan?</p>
+      <h2 id="solo-reset-title">Reset Progress Singleplayer?</h2>
+      <p>Semua progress level dan statistik singleplayer akan dihapus permanen. Lanjutkan?</p>
       <div class="solo-modal-actions">
         <button class="solo-back-button" type="button" data-solo-cancel-reset>Batal</button>
         <button class="solo-reset-confirm-button" type="button" data-solo-confirm-reset>Ya, Reset</button>
@@ -62,7 +62,7 @@ function topicCardMarkup(topic) {
 
   return `<article class="solo-topic-card">
     <div class="solo-topic-card-top">
-      <span class="eyebrow">SUBBAB</span>
+      <span class="eyebrow">SUB-BAB</span>
       <span class="solo-score-pill">${totalScore} poin</span>
     </div>
     <h2>${escapeHtml(topic.title)}</h2>
@@ -139,11 +139,11 @@ export function soloMenuMarkup() {
     return `<section class="solo-menu" aria-label="Mode Singleplayer">
       <header class="solo-menu-header">
         <div class="solo-menu-top-row">
-          <span class="eyebrow">KUIS PROGRES MANDIRI</span>
+          <span class="eyebrow">KUIS PROGRESS MANDIRI</span>
           ${resetButtonMarkup()}
         </div>
-        <h1>Belajar bertahap, <em>naik level</em> dengan fokus.</h1>
-        <p>Pilih subbab di bawah ini. Selesaikan minimal 4 dari 5 soal dengan 2 nyawa dan 20 detik per soal.</p>
+        <h1>Belajar bertahap, <em>naik level</em> kuasai materi!</h1>
+        <p>Pilih subbab di bawah ini. Selesaikan minimal 4 dari 5 soal, dengan 2 nyawa dan 20 detik per soal.</p>
       </header>
       ${statsSummaryMarkup()}
       <div class="solo-topic-grid">
@@ -162,7 +162,7 @@ export function soloMenuMarkup() {
     <div class="solo-drill-top">
       <button class="solo-back-button" type="button" data-solo-back-topics>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-        <span>Kembali ke Subbab</span>
+        <span>Kembali ke Sub-bab</span>
       </button>
       <div class="solo-drill-actions">
         ${resetButtonMarkup()}

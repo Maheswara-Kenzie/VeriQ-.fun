@@ -1,25 +1,27 @@
-<div class="mode-switcher" role="tablist" aria-label="Pilih mode permainan">
+<div class="mode-switcher" role="group" aria-label="Pilih mode permainan">
   <button
     class="mode-tab is-active"
     type="button"
-    role="tab"
-    aria-selected="true"
+    aria-pressed="true"
+    aria-controls="home-multiplayer-panel"
     data-home-mode="multiplayer"
   >
-    Multiplayer
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+    <span>Multiplayer</span>
   </button>
   <button
     class="mode-tab"
     type="button"
-    role="tab"
-    aria-selected="false"
+    aria-pressed="false"
+    aria-controls="home-singleplayer-panel"
     data-home-mode="singleplayer"
   >
-    Singleplayer
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+    <span>Singleplayer</span>
   </button>
 </div>
 
-<div id="home-multiplayer-panel" data-mode-panel="multiplayer" role="tabpanel">
+<div id="home-multiplayer-panel" data-mode-panel="multiplayer">
 <header class="hero-intro">
   <span class="eyebrow">KUIS 1V1 REAL TIME ONLINE</span>
   <h1>Tantang temanmu,</em><br><span class="muted-word">menangkan</span><em> permainan!</em></h1>
@@ -65,4 +67,4 @@
 </section>
 </div>
 
-<div id="home-singleplayer-panel" data-mode-panel="singleplayer" role="tabpanel" hidden></div>
+<div id="home-singleplayer-panel" data-mode-panel="singleplayer" hidden></div>

@@ -1,4 +1,3 @@
-// Bank soal mode Singleplayer (terpisah dari bank soal multiplayer).
 import pengetahuanUmumBank from "./solo-banks/pengetahuan-umum.json" with { type: "json" };
 import biologiDasarBank from "./solo-banks/biologi-dasar.json" with { type: "json" };
 import teknologiBank from "./solo-banks/teknologi.json" with { type: "json" };
